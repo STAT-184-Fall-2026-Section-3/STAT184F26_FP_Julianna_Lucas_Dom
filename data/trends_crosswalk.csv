@@ -1,0 +1,86 @@
+competitorname,keyword,include,note
+100 Grand,100 Grand bar,TRUE,
+3 Musketeers,3 Musketeers,TRUE,
+One dime,,FALSE,Not a candy (coin used as a joke option in the survey)
+One quarter,,FALSE,Not a candy (coin used as a joke option in the survey)
+Air Heads,Airheads candy,TRUE,
+Almond Joy,Almond Joy,TRUE,
+Baby Ruth,Baby Ruth,TRUE,Also a baseball reference; check results
+Boston Baked Beans,Boston Baked Beans candy,TRUE,Added 'candy' to avoid recipe searches
+Candy Corn,candy corn,TRUE,
+Caramel Apple Pops,Caramel Apple Pops,TRUE,
+Charleston Chew,Charleston Chew,TRUE,
+Chewey Lemonhead Fruit Mix,Chewy Lemonhead,TRUE,
+Chiclets,Chiclets,TRUE,
+Dots,Dots candy,TRUE,'Dots' alone is too generic
+Dum Dums,Dum Dums,TRUE,
+Fruit Chews,fruit chews,FALSE,Generic name with no single brand; excluded unless the team decides otherwise
+Fun Dip,Fun Dip,TRUE,
+Gobstopper,Gobstopper,TRUE,
+Haribo Gold Bears,Haribo Goldbears,TRUE,
+Haribo Happy Cola,Haribo Happy Cola,TRUE,
+Haribo Sour Bears,Haribo Sour Bears,TRUE,
+Haribo Twin Snakes,Haribo Twin Snakes,TRUE,
+Hershey's Kisses,Hershey's Kisses,TRUE,
+Hershey's Krackel,Krackel,TRUE,
+Hershey's Milk Chocolate,Hershey bar,TRUE,
+Hershey's Special Dark,Hershey's Special Dark,TRUE,
+Jawbusters,Jawbusters,TRUE,
+Junior Mints,Junior Mints,TRUE,
+Kit Kat,Kit Kat,TRUE,
+Laffy Taffy,Laffy Taffy,TRUE,
+Lemonhead,Lemonheads,TRUE,
+Lifesavers big ring gummies,Life Savers Gummies,TRUE,
+Peanut butter M&M's,peanut butter M&Ms,TRUE,
+M&M's,M&Ms,TRUE,
+Mike & Ike,Mike and Ike,TRUE,
+Milk Duds,Milk Duds,TRUE,
+Milky Way,Milky Way bar,TRUE,Added 'bar' to avoid searches for the galaxy
+Milky Way Midnight,Milky Way Midnight,TRUE,
+Milky Way Simply Caramel,Milky Way Simply Caramel,TRUE,
+Mounds,Mounds bar,TRUE,'Mounds' alone is too generic
+Mr Good Bar,Mr. Goodbar,TRUE,
+Nerds,Nerds candy,TRUE,'Nerds' alone is too generic
+Nestle Butterfinger,Butterfinger,TRUE,
+Nestle Crunch,Crunch bar,TRUE,
+Nik L Nip,Nik L Nip,TRUE,
+Now & Later,Now and Later,TRUE,
+Payday,Payday candy bar,TRUE,'Payday' alone matches payday loans
+Peanut M&Ms,peanut M&Ms,TRUE,
+Pixie Sticks,Pixy Stix,TRUE,Official spelling is Pixy Stix
+Pop Rocks,Pop Rocks,TRUE,
+Red vines,Red Vines,TRUE,
+Reese's Miniatures,Reese's Miniatures,TRUE,
+Reese's Peanut Butter cup,Reese's Peanut Butter Cups,TRUE,
+Reese's pieces,Reese's Pieces,TRUE,
+Reese's stuffed with pieces,Reese's stuffed with pieces,TRUE,
+Ring pop,Ring Pop,TRUE,
+Rolo,Rolo,TRUE,
+Root Beer Barrels,root beer barrels,TRUE,
+Runts,Runts candy,TRUE,'Runts' alone is too generic
+Sixlets,Sixlets,TRUE,
+Skittles original,Skittles,TRUE,
+Skittles wildberry,wild berry Skittles,TRUE,
+Nestle Smarties,Nestle Smarties,TRUE,Mainly sold outside the US; expect low US interest
+Smarties candy,Smarties candy,TRUE,
+Snickers,Snickers,TRUE,
+Snickers Crisper,Snickers Crisper,TRUE,
+Sour Patch Kids,Sour Patch Kids,TRUE,
+Sour Patch Tricksters,Sour Patch Tricksters,TRUE,
+Starburst,Starburst,TRUE,
+Strawberry bon bons,strawberry bon bons,TRUE,
+Sugar Babies,Sugar Babies,TRUE,
+Sugar Daddy,Sugar Daddy candy,FALSE,Name is dominated by unrelated searches; excluded unless the team decides otherwise
+Super Bubble,Super Bubble gum,TRUE,
+Swedish Fish,Swedish Fish,TRUE,
+Tootsie Pop,Tootsie Pop,TRUE,
+Tootsie Roll Juniors,Tootsie Roll Juniors,TRUE,
+Tootsie Roll Midgies,Tootsie Roll Midgees,TRUE,Official spelling is Midgees
+Tootsie Roll Snack Bars,Tootsie Roll snack bars,TRUE,
+Trolli Sour Bites,Trolli Sour Bites,TRUE,
+Twix,Twix,TRUE,
+Twizzlers,Twizzlers,TRUE,
+Warheads,Warheads candy,TRUE,'Warheads' alone matches missile searches
+Welch's Fruit Snacks,Welch's Fruit Snacks,TRUE,
+Werther's Original Caramel,Werther's Original,TRUE,
+Whoppers,Whoppers candy,TRUE,'Whoppers' alone matches Burger King searches

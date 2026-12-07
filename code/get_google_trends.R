@@ -128,7 +128,6 @@ check_anchor <- function(test_terms = c("Reese's Peanut Butter Cups", "Sugar Bab
 
 # ---- 3. The loop: one query per candy ---------------------------------------
 status <- map_chr(crosswalk$keyword, fetch_and_save)
-b
 message("\nDone. Saved: ", sum(status == "saved"),
         " | Skipped (already had): ", sum(status == "skipped"),
         " | Failed: ", sum(status == "failed"))
