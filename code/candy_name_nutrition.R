@@ -53,4 +53,26 @@ candy_nutrients_long <- food_nutrient %>%
 usda_candy_nutrition <- candy_nutrients_long %>%
   pivot_wider(names_from = nutrient, values_from = amount,
               values_fn = mean) %>%   # if a nutrient is listed twice, average it
-  clean_names()
+  clean_names() %>%
+
+  rename(
+    calories_kcal = energy_kcal,
+    sugar_g       = sugars_total_g,
+    fat_g         = total_lipid_fat_g,
+    sat_fat_g     = fatty_acids_total_saturated_g,
+    sodium_mg     = sodium_na_mg,
+    carbs_g       = carbohydrate_by_difference_g
+  ) %>%
+  select(candy_name, fdc_id, usda_description, calories_kcal, sugar_g,
+         fat_g, sat_fat_g, sodium_mg, protein_g, carbs_g) %>%
+  arrange(candy_name)
+
+# ---- 6. Check the primary key ----
+dupes <- usda_candy_nutrition %>% count(candy_name) %>% filter(n > 1)
+if (nrow(dupes) > 0) {
+  warning("These candy names appear more than once: ",
+          paste(dupes$candy_name, collapse = ", "))
+}
+
+# ---- 7. Save the table created, put in data folder ----
+write.csv(usda_candy_nutrition, "data/usda_candy_nutrition_100g.csv", row.names = FALSE)
