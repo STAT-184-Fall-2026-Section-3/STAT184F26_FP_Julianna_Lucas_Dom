@@ -1,0 +1,84 @@
+candy_id,name_candy_power,in_trends,in_nutrition,sugarpercent,pricepercent,winpercent,chocolate,caramel,crispedricewafer,bar,nougat,fruity,peanutyalmondy,pluribus,hard,avg_search_interest,calories_kcal,sugar_g,fat_g,sat_fat_g,sodium_mg,protein_g,carbs_g
+100_grand,100 Grand,TRUE,TRUE,73.2,86,67,1,1,1,1,0,0,0,0,0,5.169811320754716,468,51.9,19.33,11.9,203,2.5,70.97
+3_musketeers,3 Musketeers,TRUE,TRUE,60.4,51.1,67.6,1,0,0,1,1,0,0,0,0,9.396226415094342,436,66.89,12.75,8.646,194,2.6,77.77
+air_heads,Air Heads,TRUE,FALSE,90.6,51.1,52.3,0,0,0,0,0,1,0,0,0,14.433962264150944,NA,NA,NA,NA,NA,NA,NA
+almond_joy,Almond Joy,TRUE,TRUE,46.5,76.7,50.3,1,0,0,1,0,0,1,0,0,18.88679245283019,479,48.34,26.93,17.59,142,4.13,59.51
+baby_ruth,Baby Ruth,TRUE,TRUE,60.4,76.7,56.9,1,1,0,1,1,0,1,0,0,9.188679245283017,475,54,21.6,12.1,230,5.4,64.8
+boston_baked_beans,Boston Baked Beans,FALSE,FALSE,31.3,51.1,23.4,0,0,0,0,0,0,1,1,0,NA,NA,NA,NA,NA,NA,NA,NA
+candy_corn,Candy Corn,FALSE,FALSE,90.6,32.5,38,0,0,0,0,0,0,0,1,0,NA,NA,NA,NA,NA,NA,NA,NA
+caramel_apple_pops,Caramel Apple Pops,FALSE,FALSE,60.4,32.5,34.5,0,1,0,0,0,1,0,0,0,NA,NA,NA,NA,NA,NA,NA,NA
+charleston_chew,Charleston Chew,TRUE,FALSE,60.4,51.1,39,1,0,0,1,1,0,0,0,0,6.245283018867926,NA,NA,NA,NA,NA,NA,NA
+chewey_lemonhead_fruit_mix,Chewey Lemonhead Fruit Mix,TRUE,FALSE,73.2,51.1,36,0,0,0,0,0,1,0,1,0,3.1505131829635546,NA,NA,NA,NA,NA,NA,NA
+chiclets,Chiclets,FALSE,FALSE,4.6,32.5,24.5,0,0,0,0,0,1,0,1,0,NA,NA,NA,NA,NA,NA,NA,NA
+dots,Dots,TRUE,FALSE,73.2,51.1,42.3,0,0,0,0,0,1,0,1,0,4.471698113207547,NA,NA,NA,NA,NA,NA,NA
+dum_dums,Dum Dums,TRUE,FALSE,73.2,3.4,39.5,0,0,0,0,0,1,0,0,1,1.716981132075472,NA,NA,NA,NA,NA,NA,NA
+fruit_chews,Fruit Chews,FALSE,FALSE,12.7,3.4,43.1,0,0,0,0,0,1,0,1,0,NA,NA,NA,NA,NA,NA,NA,NA
+fun_dip,Fun Dip,TRUE,FALSE,73.2,32.5,39.2,0,0,0,0,0,1,0,0,1,5.38947827838582,NA,NA,NA,NA,NA,NA,NA
+gobstopper,Gobstopper,FALSE,FALSE,90.6,45.3,46.8,0,0,0,0,0,1,0,1,1,NA,NA,NA,NA,NA,NA,NA,NA
+haribo_gold_bears,Haribo Gold Bears,FALSE,FALSE,46.5,46.5,57.1,0,0,0,0,0,1,0,1,0,NA,NA,NA,NA,NA,NA,NA,NA
+haribo_happy_cola,Haribo Happy Cola,FALSE,FALSE,46.5,46.5,34.2,0,0,0,0,0,0,0,1,0,NA,NA,NA,NA,NA,NA,NA,NA
+haribo_sour_bears,Haribo Sour Bears,FALSE,FALSE,46.5,46.5,51.4,0,0,0,0,0,1,0,1,0,NA,NA,NA,NA,NA,NA,NA,NA
+haribo_twin_snakes,Haribo Twin Snakes,FALSE,FALSE,46.5,46.5,42.2,0,0,0,0,0,1,0,1,0,NA,NA,NA,NA,NA,NA,NA,NA
+hersheys_kisses,Hershey's Kisses,TRUE,FALSE,12.7,9.3,55.4,1,0,0,0,0,0,0,1,0,51.313267978244824,NA,NA,NA,NA,NA,NA,NA
+hersheys_krackel,Hershey's Krackel,FALSE,TRUE,43,91.8,62.3,1,0,1,1,0,0,0,0,0,NA,523,52.53,26.58,15.92,196,6.62,64.34
+hersheys_milk_chocolate,Hershey's Milk Chocolate,FALSE,FALSE,43,91.8,56.5,1,0,0,1,0,0,0,0,0,NA,NA,NA,NA,NA,NA,NA,NA
+hersheys_special_dark,Hershey's Special Dark,FALSE,TRUE,43,91.8,59.2,1,0,0,1,0,0,0,0,0,NA,556,47.56,32.4,NA,6,5.54,60.49
+jawbusters,Jawbusters,FALSE,FALSE,9.3,51.1,28.1,0,0,0,0,0,1,0,1,1,NA,NA,NA,NA,NA,NA,NA,NA
+junior_mints,Junior Mints,TRUE,FALSE,19.7,51.1,57.2,1,0,0,0,0,0,0,1,0,4.39310414288592,NA,NA,NA,NA,NA,NA,NA
+kit_kat,Kit Kat,TRUE,TRUE,31.3,51.1,76.8,1,0,1,1,0,0,0,0,0,82.33673537903715,518,48.68,25.99,17.953,54,6.51,64.59
+laffy_taffy,Laffy Taffy,FALSE,FALSE,22,11.6,41.4,0,0,0,0,0,1,0,0,0,NA,NA,NA,NA,NA,NA,NA,NA
+lemonhead,Lemonhead,TRUE,FALSE,4.6,10.4,39.1,0,0,0,0,0,1,0,0,1,3.1505131829635546,NA,NA,NA,NA,NA,NA,NA
+lifesavers_big_ring_gummies,Lifesavers big ring gummies,FALSE,FALSE,26.7,27.9,52.9,0,0,0,0,0,1,0,0,0,NA,NA,NA,NA,NA,NA,NA,NA
+peanut_butter_m_and_ms,Peanut butter M&M's,TRUE,TRUE,82.5,65.1,71.5,1,0,0,0,0,0,1,1,0,212.66509433962267,529,47.15,29.32,18.485,213,10.16,56.89
+m_and_ms,M&M's,TRUE,TRUE,82.5,65.1,66.6,1,0,0,0,0,0,0,1,0,212.66509433962267,492,63.68,21.13,13.08,61,4.33,71.19
+mike_and_ike,Mike & Ike,FALSE,FALSE,87.2,32.5,46.4,0,0,0,0,0,1,0,1,0,NA,NA,NA,NA,NA,NA,NA,NA
+milk_duds,Milk Duds,TRUE,FALSE,30.2,51.1,55.1,1,1,0,0,0,0,0,1,0,13.596951631737447,NA,NA,NA,NA,NA,NA,NA
+milky_way,Milky Way,TRUE,TRUE,60.4,65.1,73.1,1,1,0,1,1,0,0,0,0,19.794342695593386,456,59.69,17.23,12.016,167,4.01,71.17
+milky_way_midnight,Milky Way Midnight,TRUE,TRUE,73.2,44.1,60.8,1,1,0,1,1,0,0,0,0,19.794342695593386,443,57.81,17.5,11.474,168,3.2,71.22
+milky_way_simply_caramel,Milky Way Simply Caramel,TRUE,FALSE,96.5,86,64.4,1,1,0,1,0,0,0,0,0,19.794342695593386,NA,NA,NA,NA,NA,NA,NA
+mounds,Mounds,TRUE,TRUE,31.3,86,47.8,1,0,0,1,0,0,0,0,0,5.575579251428922,493,46.19,26.6,20.58,145,4.6,58.88
+mr_good_bar,Mr Good Bar,FALSE,TRUE,31.3,91.8,54.5,1,0,0,1,0,0,1,0,0,NA,538,47.22,33.21,14.13,41,10.22,54.34
+nerds,Nerds,TRUE,FALSE,84.8,32.5,55.4,0,0,0,0,0,1,0,1,1,9.845353696761109,NA,NA,NA,NA,NA,NA,NA
+nestle_butterfinger,Nestle Butterfinger,TRUE,TRUE,60.4,76.7,70.7,1,0,0,1,0,0,1,0,0,25.452830188679243,459,45.9,18.9,9.5,230,5.4,72.9
+nestle_crunch,Nestle Crunch,TRUE,TRUE,31.3,76.7,66.5,1,0,1,1,0,0,0,0,0,12.747142154753856,500,55,26,16,150,5,67
+nik_l_nip,Nik L Nip,FALSE,FALSE,19.7,97.6,22.4,0,0,0,0,0,1,0,1,0,NA,NA,NA,NA,NA,NA,NA,NA
+now_and_later,Now & Later,FALSE,FALSE,22,32.5,39.4,0,0,0,0,0,1,0,1,0,NA,NA,NA,NA,NA,NA,NA,NA
+payday,Payday,FALSE,TRUE,46.5,76.7,46.3,0,0,0,1,1,0,1,0,0,NA,490,40.32,25,4.806,231,13.44,52.88
+peanut_m_and_ms,Peanut M&Ms,TRUE,TRUE,59.3,65.1,69.5,1,0,0,0,0,0,1,1,0,212.66509433962267,515,50.75,26.13,10.169,50,9.57,60.48
+pixie_sticks,Pixie Sticks,FALSE,FALSE,9.3,2.3,37.7,0,0,0,0,0,0,0,1,0,NA,NA,NA,NA,NA,NA,NA,NA
+pop_rocks,Pop Rocks,TRUE,FALSE,60.4,83.7,41.3,0,0,0,0,0,1,0,1,1,13.223864544281236,NA,NA,NA,NA,NA,NA,NA
+red_vines,Red vines,FALSE,FALSE,58.1,11.6,37.3,0,0,0,0,0,1,0,1,0,NA,NA,NA,NA,NA,NA,NA,NA
+reeses_miniatures,Reese's Miniatures,TRUE,TRUE,3.4,27.9,81.9,1,0,0,0,0,0,1,0,0,15.396226415094342,515,47.17,30.53,10.73,357,10.24,55.36
+reeses_peanut_butter_cup,Reese's Peanut Butter cup,TRUE,TRUE,72,65.1,84.2,1,0,0,0,0,0,1,0,0,15.396226415094342,515,47.17,30.53,10.73,357,10.24,55.36
+reeses_pieces,Reese's pieces,TRUE,TRUE,40.6,65.1,73.4,1,0,0,0,0,0,1,1,0,25.849056603773583,497,53.25,24.77,16.42,194,12.46,59.86
+reeses_stuffed_with_pieces,Reese's stuffed with pieces,FALSE,FALSE,98.8,65.1,72.9,1,0,0,0,0,0,1,0,0,NA,NA,NA,NA,NA,NA,NA,NA
+ring_pop,Ring pop,TRUE,FALSE,73.2,96.5,35.3,0,0,0,0,0,1,0,0,1,5.283018867924528,NA,NA,NA,NA,NA,NA,NA
+rolo,Rolo,FALSE,TRUE,86,86,65.7,1,1,0,0,0,0,0,1,0,NA,474,63.93,20.93,14.542,188,5.08,67.95
+root_beer_barrels,Root Beer Barrels,FALSE,FALSE,73.2,6.9,29.7,0,0,0,0,0,0,0,1,1,NA,NA,NA,NA,NA,NA,NA,NA
+runts,Runts,TRUE,FALSE,87.2,27.9,42.8,0,0,0,0,0,1,0,1,1,3.5660377358490565,NA,NA,NA,NA,NA,NA,NA
+sixlets,Sixlets,TRUE,FALSE,22,8.1,34.7,1,0,0,0,0,0,0,1,0,7.134223936096958,NA,NA,NA,NA,NA,NA,NA
+skittles_original,Skittles original,TRUE,TRUE,94.1,22,63.1,0,0,0,0,0,1,0,1,0,73.27442501032917,405,75.84,4.37,4.115,15,0.19,90.78
+skittles_wildberry,Skittles wildberry,TRUE,TRUE,94.1,22,55.1,0,0,0,0,0,1,0,1,0,73.27442501032917,402,75.92,4.25,4.115,15,0.19,90.76
+nestle_smarties,Nestle Smarties,FALSE,FALSE,26.7,97.6,37.9,1,0,0,0,0,0,0,1,0,NA,NA,NA,NA,NA,NA,NA,NA
+smarties_candy,Smarties candy,TRUE,FALSE,26.7,11.6,46,0,0,0,0,0,1,0,1,1,6.985594270761604,NA,NA,NA,NA,NA,NA,NA
+snickers,Snickers,TRUE,TRUE,54.6,65.1,76.7,1,1,0,1,1,0,1,0,0,46.66971491530093,491,50.47,23.85,9.069,239,7.53,61.51
+snickers_crisper,Snickers Crisper,TRUE,FALSE,60.4,65.1,59.5,1,1,1,1,0,0,1,0,0,46.66971491530093,NA,NA,NA,NA,NA,NA,NA
+sour_patch_kids,Sour Patch Kids,TRUE,FALSE,6.9,11.6,59.9,0,0,0,0,0,1,0,1,0,48.30521642619312,NA,NA,NA,NA,NA,NA,NA
+sour_patch_tricksters,Sour Patch Tricksters,TRUE,FALSE,6.9,11.6,52.8,0,0,0,0,0,1,0,1,0,48.30521642619312,NA,NA,NA,NA,NA,NA,NA
+starburst,Starburst,TRUE,TRUE,15.1,22,67,0,0,0,0,0,1,0,1,0,49.388734739178695,408,58.12,8.21,7.778,2,0.41,82.57
+strawberry_bon_bons,Strawberry bon bons,FALSE,FALSE,56.9,5.8,34.6,0,0,0,0,0,1,0,1,1,NA,NA,NA,NA,NA,NA,NA,NA
+sugar_babies,Sugar Babies,TRUE,FALSE,96.5,76.7,33.4,0,1,0,0,0,0,0,1,0,1.4184239733629302,NA,NA,NA,NA,NA,NA,NA
+sugar_daddy,Sugar Daddy,FALSE,FALSE,41.8,32.5,32.2,0,1,0,0,0,0,0,0,0,NA,NA,NA,NA,NA,NA,NA,NA
+super_bubble,Super Bubble,FALSE,FALSE,16.2,11.6,27.3,0,0,0,0,0,1,0,0,0,NA,NA,NA,NA,NA,NA,NA,NA
+swedish_fish,Swedish Fish,TRUE,FALSE,60.4,75.5,54.9,0,0,0,0,0,1,0,1,0,23.975305216426197,NA,NA,NA,NA,NA,NA,NA
+tootsie_pop,Tootsie Pop,TRUE,FALSE,60.4,32.5,49,1,0,0,0,0,1,0,0,1,5.968249837345479,NA,NA,NA,NA,NA,NA,NA
+tootsie_roll_juniors,Tootsie Roll Juniors,TRUE,TRUE,31.3,51.1,43.1,1,0,0,0,0,0,0,0,0,35.43301886792454,387,56.32,3.31,0.967,44,1.59,87.73
+tootsie_roll_midgies,Tootsie Roll Midgies,TRUE,TRUE,17.4,1.1,45.7,1,0,0,0,0,0,0,1,0,35.43301886792454,387,56.32,3.31,0.967,44,1.59,87.73
+tootsie_roll_snack_bars,Tootsie Roll Snack Bars,TRUE,FALSE,46.5,32.5,49.7,1,0,0,1,0,0,0,0,0,35.43301886792454,NA,NA,NA,NA,NA,NA,NA
+trolli_sour_bites,Trolli Sour Bites,FALSE,FALSE,31.3,25.5,47.2,0,0,0,0,0,1,0,1,0,NA,NA,NA,NA,NA,NA,NA,NA
+twix,Twix,TRUE,TRUE,54.6,90.6,81.6,1,1,1,1,0,0,0,0,0,37.12602472348732,502,48.25,24.85,18.96,198,4.91,64.8
+twizzlers,Twizzlers,TRUE,TRUE,22,11.6,45.5,0,0,0,0,0,1,0,0,0,25.540598568640213,348,39.64,2.32,0,287,2.56,79.16
+warheads,Warheads,FALSE,FALSE,9.3,11.6,39,0,0,0,0,0,1,0,0,1,NA,NA,NA,NA,NA,NA,NA,NA
+welchs_fruit_snacks,Welch's Fruit Snacks,FALSE,FALSE,31.3,31.3,44.4,0,0,0,0,0,1,0,1,0,NA,NA,NA,NA,NA,NA,NA,NA
+werthers_original_caramel,Werther's Original Caramel,FALSE,FALSE,18.6,26.7,41.9,0,1,0,0,0,0,0,0,1,NA,NA,NA,NA,NA,NA,NA,NA
+whoppers,Whoppers,TRUE,FALSE,87.2,84.8,49.5,1,0,1,0,0,0,0,1,0,6.348579483842985,NA,NA,NA,NA,NA,NA,NA
