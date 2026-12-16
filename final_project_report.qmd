@@ -5,6 +5,21 @@ format: typst
 editor: visual
 ---
 
+# Introduction
+
+Some people have strong opinions about candy. Some candies are always the first to disappear, while others are left behind. In this report, we explore what makes a candy popular. We look at popularity in two ways: how often a candy wins head-to-head votes, and how often people search for it online through Google Search. Lastly, our team explore whether a candy's popularity is related to what is in it, such as sugar, fat, and sodium, and whether interest in certain kinds of candy changes over the year.
+
+We first describe our research questions and where our data come from. We then explore each question with a visualization and close with what we learned and the limitations of our analysis.
+
+# Our Research Questions
+
+1.  **Do FiveThirtyEight's sugar percentile and USDA's sugar in grams agree?** We use a scatter plot with a trend line to check that our two data sources line up before drawing further conclusions from them.
+2.  **Which candies and categories have the highest sugar levels per 100 grams?** We use a horizontal bar chart of sugar per candy, sorted from highest to lowest and colored by category, to describe each candy's sugar content and see whether certain types, like fruity candies, are consistently sweeter than chocolate or nutty candies.
+3.  **Is win percentage related to sugar, fat, or sodium?** We use scatter plots with trend lines, one panel per nutrient, to see whether individual nutrient contents help explain why one candy is more popular than another.
+4.  **Which categories get the most Google searches, and which spike around certain holidays?** We use a line chart of weekly 2017 search interest with major holidays marked to see whether interest in each category is steady all year or tied to specific holidays. This can help candy companies plan when to promote certain products.
+
+# About the Data
+
 ## Quarto
 
 Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto see <https://quarto.org>.
