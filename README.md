@@ -34,7 +34,6 @@ sources into one dataset (`data/candy_master.csv`, 83 candies):
 | `final_project_report.qmd` | Quarto source for the final report |
 | `final_project_report.pdf` | Rendered final report |
 | `apa7.csl`, `MLA9.csl` | Citation style files used by the report |
-| `EvaluationTemplate.qmd`, `ExampleReport.pdf` | Course template and example report |
 
 ### `code/`: R scripts
 | File | Description |
@@ -92,27 +91,27 @@ I've provided the project guidelines as a checklist in this README. This means t
 - [x] Locate appropriate data sources for your project.
   - [ ] Your main data source may __not__ be one that we used in class, nor be found in any R package, nor posted on Kaggle.com with accompanying analysis. Check out the following sources for inspiration:
     - [x] https://data.fivethirtyeight.com/
-    - [ ] https://cmustatistics.github.io/data-repository/
-  - [ ] You must have at least one supplementary data source to bring either more cases or more variables to your analysis.
+    - [x] https://cmustatistics.github.io/data-repository/
+  - [x] You must have at least one supplementary data source to bring either more cases or more variables to your analysis.
 - [x] Read in your data and perform any necessary data wrangling and cleaning.
-- [ ] Conduct Exploratory Data Analysis.
-- [ ] Prepare a reproducible report.
-  - [ ] Use a QMD file; the output type is PDF.
-  - [ ] The report should be well organized with section headings
-  - [ ] Code should __only__ be found in a Code Appendix at the end for a PDF, not in the body of your report. Your code appendix should be entirely legible (not printed off the page of the PDF).
+- [x] Conduct Exploratory Data Analysis.
+- [x] Prepare a reproducible report.
+  - [x] Use a QMD file; the output type is PDF.
+  - [x] The report should be well organized with section headings
+  - [x] Code should __only__ be found in a Code Appendix at the end for a PDF, not in the body of your report. Your code appendix should be entirely legible (not printed off the page of the PDF).
     - __TIP!__ The following code chunk can be added to a QMD file and will automatically build a section of code.
 ````
       ```{r codeAppend, ref.label=knitr::all_labels(), echo=TRUE, eval=FALSE}
       ```
 ````
-  - [ ] State your research questions and explain them.
-  - [ ] Describe the provenance of your data. That is, where did you get the data, who collected the data, for what purpose, who/what make up the cases.
-  - [ ] Explain how your data meet the FAIR and/or CARE Principles.
-  - [ ] Describe what attributes you'll focus your analysis on (mention if they are part of your data sets or if you created them out of your data sets).
-  - [ ] Create multiple data visualizations (tables and figures) that assist both the team and readers in understanding the data.
-    - [ ] Data visualizations should show a variety of your skills and geometries.
+  - [x] State your research questions and explain them.
+  - [x] Describe the provenance of your data. That is, where did you get the data, who collected the data, for what purpose, who/what make up the cases.
+  - [x] Explain how your data meet the FAIR and/or CARE Principles.
+  - [x] Describe what attributes you'll focus your analysis on (mention if they are part of your data sets or if you created them out of your data sets).
+  - [x] Create multiple data visualizations (tables and figures) that assist both the team and readers in understanding the data.
+    - [x] Data visualizations should show a variety of your skills and geometries.
     - [ ] __Optional__: If your research question/data make sense to do so, try creating an advanced visualization (e.g., maps, networks).
-    - [ ] Data visualizations should be appropriately sized--not too small and not too big.
+    - [x] Data visualizations should be appropriately sized--not too small and not too big.
     - [ ] Figures and Tables should have appropriate captions and appropriately cross-referenced in the body of your report.
     - [ ] Your team must produce at least one table that is *not* a display of raw data (no raw data should be present in the body of the report).
     - [ ] Your team must produce at least one plot/graph.
