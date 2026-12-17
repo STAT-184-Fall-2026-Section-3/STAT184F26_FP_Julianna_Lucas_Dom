@@ -1,3 +1,12 @@
+# =============================================================
+# clean_candy_power.R  (step 1 of 3, run first)
+# PURPOSE: clean FiveThirtyEight's Candy Power Ranking data. Reshape it so each
+#          candy has one row per category it belongs to (chocolate, fruity,
+#          nougat, etc.) and convert sugar and price percentiles to a 0-100 scale
+# READS:   data/candy-data.csv
+# WRITES:  data/candy_clean.csv
+# =============================================================
+
 # ~ DATA WRANGLING CANDY DATASET ~
 
 #Load Data Sets
