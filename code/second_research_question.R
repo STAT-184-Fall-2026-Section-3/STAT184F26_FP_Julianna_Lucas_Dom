@@ -1,5 +1,17 @@
 # ~ VISUALZIATIONS FOR RESEARCH QUESTION 2 ~
 
+# =============================================================================
+# second_research_question.R
+# Research Question 2: Which candies and categories have the highest sugar levels per 100 # grams?
+#
+# PURPOSE: The purpose of these visualizations is to identify which candies and flavor 
+# categories contain the most sugar per 100 grams. 
+# READS:   data/candy_master.csv  (combined FiveThirtyEight + USDA + Trends table)
+# OUTPUT:  two bar charts (shown in the Plots pane)
+# RUN:     whenever, pulls data from a google sheet (the google sheet is the candy_master)
+# NOTE:    only the 29 candies with USDA nutrition data are used.
+# =============================================================================
+
 library(tidyverse)
 library(googlesheets4)
 library(knitr)
