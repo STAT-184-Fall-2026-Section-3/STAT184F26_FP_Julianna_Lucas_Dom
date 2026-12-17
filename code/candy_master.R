@@ -1,3 +1,11 @@
+# =============================================================
+# candy_master.R  (step 3 of 3, run after clean_candy_power and clean_candy_nutrition)
+# PURPOSE: join FiveThirtyEight, USDA, and Google Trends data into one table
+# READS:   data/candy_clean.csv, data/usda_candy_nutrition_100g.csv,
+#          data/clean_candy_trends_batched.csv
+# WRITES:  data/candy_master.csv, data/candy_lookup.csv
+# =============================================================
+
 library(tidyverse)
 library(janitor)
 

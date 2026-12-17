@@ -1,3 +1,19 @@
+# =============================================================================
+# new_sugar_grams_vs_sugar_percent.R
+# Research Question 1: Do FiveThirtyEight's sugar percentile and USDA's sugar
+# in grams agree?
+#
+# PURPOSE: Check that our two data sources line up before drawing further
+#          conclusions. Plots each candy's FiveThirtyEight sugar percentile
+#          against its USDA sugar content (grams per 100 g), with a linear
+#          trend line to show the overall relationship.
+# READS:   data/candy_master.csv  (combined FiveThirtyEight + USDA + Trends table)
+# OUTPUT:  a scatter plot (shown in the Plots pane, nothing is saved)
+# RUN:     after candy_master.R, which creates data/candy_master.csv
+# NOTE:    only the 29 candies with USDA nutrition data (in_nutrition = TRUE)
+#          are plotted, one dot per candy.
+# =============================================================================
+
 library(tidyverse)
 
 # Load in the dataset
