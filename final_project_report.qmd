@@ -2,9 +2,13 @@
 title: "STAT 184 Final Project Report | Candy Data Analysis"
 author: "Julianna, Lucas, and Dom"
 date: "12/16/26"
-format: pdf
-  typst:
-    fig-format: png
+format:
+  pdf:
+    geometry:
+      - margin=1in
+    fig-width: 7
+    fig-height: 4.5
+    fig-pos: "H"
 execute:
   echo: false
   warning: false
