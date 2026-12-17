@@ -20,6 +20,12 @@ We first describe our research questions and where our data come from. We then e
 
 # About the Data
 
+1.  **Five Thirty Eight Candy Power Ranking** - Back in 2017, FiveThirtyEight conducted a survey where a pool of participants identified which candy they would rather receive after being shown 2 options [@hickey2017]. FiveThirtyEight's dataset contains 13 columns, containing names competitorname, chocolate, fruity, caramel, peanutalmondy, nougat, crispedricewafer, hard, bar, pluribus, sugarpercent, pricepercent, and winpercent. Each entry represents a unique candy name. For the 9 features, a value of 1 (True) or 0 (False) is inserted to depict whether the candy falls into the category or not. The percent columns are represented as floats to show how each individual entry compared to others in regards to sugar, price, and win rates.
+
+2.  **USDA FoodData Central (SR Legacy)** - The U.S. Department of Agriculture's Agricultural Research Service publishes nutrient information for thousands of foods [@usda_srlegacy] We used three of its tables (foods, nutrients, and nutrient amounts) to build one table with one row per candy and its calories, sugar, fat, saturated fat, sodium, protein, and carbohydrates per 100 g.
+
+3.  **Google Trends** - Google Trends reports how often a term is searched on Google, relative to other terms \[@google_trends\]. Using the \`gtrendsR\` package [@gtrendsR], we collected weekly US search interest for each candy during 2017, the same year as the FiveThirtyEight survey. Because Google Trends gives relative scores (0 to 100) instead of search counts, we searched each candy alongside the same reference term ("butterfinger") and rescaled every candy against it, so that all candies share one scale.
+
 ## Quarto
 
 Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto see <https://quarto.org>.
