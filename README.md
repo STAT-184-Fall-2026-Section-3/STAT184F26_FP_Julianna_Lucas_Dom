@@ -2,6 +2,38 @@
 
 This repo will serve as the template file for the final course project. Further, this README file contains the project guidelines as a checklist, key dates to be aware of, the list of learning outcomes being assessed with this project, and a few suggestions. Be sure to read through all portions of the README carefully. For your final GitHub repository, you should update this README, leaving only the checklist, and adding the description and takeaways of your analysis similar to what we've practiced in class.
 
+# STAT 184 Final Project - What Makes a Candy Popular?
+
+## Data Story
+What makes a candy popular, and is it related to what is inside of it? We combined three
+sources into one dataset (`data/candy_master.csv`, 83 candies):
+
+- **FiveThirtyEight Candy Power Ranking:** each candy's win percentage in
+  head-to-head votes, sugar and price percentiles, and category (chocolate, fruity, nougat, etc.)
+- **USDA FoodData Central:** sugar, fat, and sodium per 100 g (29 candies matched)
+- **Google Trends:** weekly U.S. search interest in 2017, collected with `gtrendsR` (49 candies)
+
+## Key Findings
+1. **The two sugar measures roughly agree.** FiveThirtyEight's sugar percentile and
+   USDA's sugar grams have a moderate positive relationship (Spearman ≈ 0.38).
+2. **Fruity candies are the sweetest on average, but not consistently.** By category,
+   fruity candies average over 60 g of sugar per 100 g and peanut/almond candies under
+   50 g, with caramel, nougat, chocolate, and crisped rice/wafer candies in between
+   (about 51–55 g). By candy, though, fruity candies sit at both extremes: Skittles has
+   the most sugar (about 76 g) and Twizzlers among the least (about 40 g), while most
+   chocolate candies cluster in the middle.
+3. **Sugar doesn't explain popularity.** Sugar shows no relationship with win percentage
+   (≈ −0.05), while fat (≈ 0.29) and sodium (≈ 0.36) show weak positive ones, pointing to
+   rich peanut-and-chocolate candies like Reese's and Snickers.
+4. **Searches are seasonal for some candies.** Interest is steady most of the year but
+   spikes around Halloween, especially for seasonal candy like candy corn, while fruity
+   candy is searched steadily year-round.
+
+## Repository
+- `final_project_report.qmd` / `.pdf`: full report
+- `code/`: scripts for collecting and cleaning the data
+- `data/`: cleaned datasets
+
 ## Project Purpose
 
 The purpose of this project is to provide you with an opportunity to put into practice *everything* that you have learned over the course of the semester and to push yourselves. To this end, you'll work in teams to conduct your own Exploratory Data Analysis, posing and answering your own research question(s). The [Example Report](https://github.com/Stat184-Fall2024/Course_Project_Guidelines/blob/main/ExampleReport.pdf) found in this repo will provide you with a target to aim for. Please note that this example is purposefully written to be a high-quality example and contains extra features.
