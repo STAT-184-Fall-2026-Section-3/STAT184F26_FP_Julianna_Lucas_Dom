@@ -24,6 +24,17 @@ We first describe our research questions and where our data come from. We then e
 # About the Data
 
 # About the Visualizations:
+1.  **Five Thirty Eight Candy Power Ranking** - Back in 2017, FiveThirtyEight conducted a survey where a pool of participants identified which candy they would rather receive after being shown 2 options [@hickey2017]. FiveThirtyEight's dataset contains 13 columns, containing names competitorname, chocolate, fruity, caramel, peanutalmondy, nougat, crispedricewafer, hard, bar, pluribus, sugarpercent, pricepercent, and winpercent. Each entry represents a unique candy name. For the 9 features, a value of 1 (True) or 0 (False) is inserted to depict whether the candy falls into the category or not. The percent columns are represented as floats to show how each individual entry compared to others in regards to sugar, price, and win rates.
+
+2.  **USDA FoodData Central (SR Legacy)** - The U.S. Department of Agriculture's Agricultural Research Service publishes nutrient information for thousands of foods [@usda_srlegacy] We used three of its tables (foods, nutrients, and nutrient amounts) to build one table with one row per candy and its calories, sugar, fat, saturated fat, sodium, protein, and carbohydrates per 100 g.
+
+3.  **Google Trends** - Google Trends reports how often a term is searched on Google, relative to other terms [@google_trends]. Using the \`gtrendsR\` package [@gtrendsR], we collected weekly US search interest for each candy during 2017, the same year as the FiveThirtyEight survey. Because Google Trends gives relative scores (0 to 100) instead of search counts, we searched each candy alongside the same reference term ("butterfinger") and rescaled every candy against it, so that all candies share one scale.
+
+# FAIR and CARE Principles
+
+Our data follow the FAIR principles. All three sources are **findable** and **accessible** for free online: FiveThirtyEight's data is on GitHub, USDA FoodData Central offers downloads, and Google Trends is a public website for public usage. The data are **interoperable** because they come as CSV files that can be read by any software and joined by candy name. Last the data is **reusable** because each source documents what its variables mean, and our code repository records every step we took to clean and combine them. For example, our master csv file combines all 3 tables, joins them on the specific candy name, and provides the necessary columns for creating the data visualizations and further interpretation.
+
+## Quarto
 
 ## Answering Research Question 2: **Which candies and categories have the highest sugar levels per 100 grams?**
 
