@@ -178,6 +178,25 @@ This is a scatter plot of each candy's grams of sugar per 100 grams against its 
 ```{r}
 library(tidyverse)
 
+#| label: fig-win-vs-sugar
+# =============================================================================
+# Research Question 3: Is win percentage related to sugar, fat, or sodium?
+# Visualization 4: Win Percentage vs Sugar
+#
+# PURPOSE: Check whether candies with more sugar win more often. Plots each
+#          candy's USDA sugar content (grams per 100 g) against its
+#          FiveThirtyEight win percentage, with a linear trend line, and runs
+#          correlation tests for sugar, fat, and sodium (used by Visualizations
+#          4, 5, and 6).
+# READS:   data/candy_master.csv  (combined FiveThirtyEight + USDA + Trends table)
+#          data/candy_lookup.csv  (record of how candies were matched)
+# OUTPUT:  a scatter plot (shown in the Plots pane, nothing is saved)
+# RUN:     after candy_master.R, which creates data/candy_master.csv
+# NOTE:    only the 29 candies with USDA nutrition data (in_nutrition = TRUE)
+#          are plotted, one dot per candy. The subtitle shows r, the p-value,
+#          and the number of candies.
+# =============================================================================
+
 # Load in the dataset
 candy_master <- read.csv("data/candy_master.csv")
 candy_lookup <- read_csv("data/candy_lookup.csv")
@@ -218,6 +237,21 @@ print(sugar_plot)
 This is a scatter plot of each candy's grams of fat per 100 grams against its win percentage, using the same 29 candies.
 
 ```{r}
+#| label: fig-win-vs-fat
+# =============================================================================
+# Research Question 3: Is win percentage related to sugar, fat, or sodium?
+# Visualization 5: Win Percentage vs Fat
+#
+# PURPOSE: Check whether candies with more fat win more often. Plots each
+#          candy's USDA fat content (grams per 100 g) against its
+#          FiveThirtyEight win percentage, with a linear trend line.
+# READS:   the nutrition table and fat_test made in the Visualization 4 chunk
+# OUTPUT:  a scatter plot (shown in the Plots pane, nothing is saved)
+# RUN:     after the Visualization 4 chunk
+# NOTE:    uses the same 29 candies as Visualization 4, one dot per candy.
+#          The subtitle shows r, the p-value, and the number of candies.
+# =============================================================================
+
 # Plot 2 Fat vs. win percentage
 
 fat_plot <- ggplot(nutrition, aes(x = fat_g, y = winpercent)) +
@@ -246,6 +280,21 @@ print(fat_plot)
 This is a scatter plot of each candy's milligrams of sodium per 100 grams against its win percentage, using the same 29 candies.
 
 ```{r}
+#| label: fig-win-vs-sodium
+# =============================================================================
+# Research Question 3: Is win percentage related to sugar, fat, or sodium?
+# Visualization 6: Win Percentage vs Sodium
+#
+# PURPOSE: Check whether candies with more sodium win more often. Plots each
+#          candy's USDA sodium content (milligrams per 100 g) against its
+#          FiveThirtyEight win percentage, with a linear trend line.
+# READS:   the nutrition table and sodium_test made in the Visualization 4 chunk
+# OUTPUT:  a scatter plot (shown in the Plots pane, nothing is saved)
+# RUN:     after the Visualization 4 chunk
+# NOTE:    uses the same 29 candies as Visualization 4, one dot per candy.
+#          The subtitle shows r, the p-value, and the number of candies.
+# =============================================================================
+
 # Plot 3 Sodium vs. win percentage
 
 sodium_plot <- ggplot(nutrition, aes(x = sodium_mg, y = winpercent)) +
@@ -285,6 +334,26 @@ This is a box plot of each Google search term's average 2017 search interest, gr
 
 ```{r}
 library(tidyverse)
+
+#| label: fig-search-by-category
+# =============================================================================
+# Research Question 4: Which categories get the most Google searches, and
+# which spike around certain holidays?
+# Visualization 7: Search Interest by Category
+#
+# PURPOSE: Compare how much each candy category is searched on Google. Builds
+#          a table with one row for each search term in each category it
+#          belongs to, then draws a box plot of average 2017 search interest
+#          by category.
+# READS:   data/candy_master.csv  (combined FiveThirtyEight + USDA + Trends table)
+#          data/candy_lookup.csv  (which Google search term each candy used)
+# OUTPUT:  a box plot (shown in the Plots pane, nothing is saved) and the
+#          search_categories table, which Visualization 8 also uses
+# RUN:     after candy_master.R, which creates data/candy_master.csv
+# NOTE:    covers the 38 search terms with Google Trends data (in_trends = TRUE).
+#          Peanut M&Ms, Peanut butter M&M's, and Snickers Crisper are dropped
+#          so shared search terms only get the original candy's categories.
+# =============================================================================
 
 # load data sets
 candy_master <- read_csv("data/candy_master.csv")
@@ -339,6 +408,28 @@ print(category_plot)
 This is a line chart of the median search interest for each category in every week of 2017, with dashed lines marking Valentine's Day, Easter, Halloween, and Christmas. Because Google Trends only compares a few terms at a time, the candies were collected in batches with Butterfinger in every batch, and each batch was rescaled using Butterfinger so that all candies share one scale.
 
 ```{r}
+#| label: fig-weekly-search-holidays
+
+# =============================================================================
+# Research Question 4: Which categories get the most Google searches, and
+# which spike around certain holidays?
+# Visualization 8: Weekly Search Interest Around Holidays
+#
+# PURPOSE: Show how search interest for each category changes week by week in
+#          2017 and whether it spikes around holidays. Rescales each batch of
+#          Google Trends data using Butterfinger so all candies share one
+#          scale, then plots the median search interest for each category
+#          every week, with dashed lines on major holidays.
+# READS:   data/clean_candy_trends_batched.csv  (weekly 2017 Google Trends
+#          scores, one column per candy per batch)
+#          the search_categories table made in the Visualization 7 chunk
+# OUTPUT:  a line chart (shown in the Plots pane, nothing is saved)
+# RUN:     after the Visualization 7 chunk
+# NOTE:    Butterfinger was the reference term in every batch, so it is kept
+#          only once (batch 0). Holidays marked: Valentine's Day, Easter,
+#          Halloween, and Christmas.
+# =============================================================================
+
 # Plot 2: Weekly search interest with holidays
 
 trends <- read_csv("data/clean_candy_trends_batched.csv") %>%

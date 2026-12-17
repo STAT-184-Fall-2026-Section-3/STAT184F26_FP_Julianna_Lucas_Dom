@@ -1,5 +1,25 @@
 library(tidyverse)
 
+#| label: fig-search-by-category
+# =============================================================================
+# Research Question 4: Which categories get the most Google searches, and
+# which spike around certain holidays?
+# Visualization 7: Search Interest by Category
+#
+# PURPOSE: Compare how much each candy category is searched on Google. Builds
+#          a table with one row for each search term in each category it
+#          belongs to, then draws a box plot of average 2017 search interest
+#          by category.
+# READS:   data/candy_master.csv  (combined FiveThirtyEight + USDA + Trends table)
+#          data/candy_lookup.csv  (which Google search term each candy used)
+# OUTPUT:  a box plot (shown in the Plots pane, nothing is saved) and the
+#          search_categories table, which Visualization 8 also uses
+# RUN:     after candy_master.R, which creates data/candy_master.csv
+# NOTE:    covers the 38 search terms with Google Trends data (in_trends = TRUE).
+#          Peanut M&Ms, Peanut butter M&M's, and Snickers Crisper are dropped
+#          so shared search terms only get the original candy's categories.
+# =============================================================================
+
 # load data sets
 candy_master <- read_csv("data/candy_master.csv")
 candy_lookup <- read_csv("data/candy_lookup.csv")
@@ -44,6 +64,28 @@ category_plot <- ggplot(search_categories,
   theme_minimal(base_size = 12) +
   theme(plot.title = element_text(face = "bold"))
 print(category_plot)
+
+#| label: fig-weekly-search-holidays
+
+# =============================================================================
+# Research Question 4: Which categories get the most Google searches, and
+# which spike around certain holidays?
+# Visualization 8: Weekly Search Interest Around Holidays
+#
+# PURPOSE: Show how search interest for each category changes week by week in
+#          2017 and whether it spikes around holidays. Rescales each batch of
+#          Google Trends data using Butterfinger so all candies share one
+#          scale, then plots the median search interest for each category
+#          every week, with dashed lines on major holidays.
+# READS:   data/clean_candy_trends_batched.csv  (weekly 2017 Google Trends
+#          scores, one column per candy per batch)
+#          the search_categories table made in the Visualization 7 chunk
+# OUTPUT:  a line chart (shown in the Plots pane, nothing is saved)
+# RUN:     after the Visualization 7 chunk
+# NOTE:    Butterfinger was the reference term in every batch, so it is kept
+#          only once (batch 0). Holidays marked: Valentine's Day, Easter,
+#          Halloween, and Christmas.
+# =============================================================================
 
 # Plot 2: Weekly search interest with holidays
 
