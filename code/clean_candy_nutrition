@@ -1,12 +1,12 @@
-# =============================================================================
-# usda_candy_nutrition.R
-# Builds one nutrition table for every USDA candy (one row per candy,
-# candy name = primary key) from three USDA FoodData Central files:
-#   food.csv           which food each fdc_id is
-#   nutrient.csv       which nutrient each nutrient_id is
-#   food_nutrient.csv  how much of each nutrient each food has
-# All amounts are per 100 g.
-# =============================================================================
+# =============================================================
+# clean_candy_nutrition.R  (step 2 of 3, run after clean_candy_power)
+# PURPOSE: build one USDA nutrition table with one row per candy (candy name =
+#          primary key) and its calories, sugar, fat, saturated fat, sodium,
+#          protein, and carbs per 100 g
+# READS:   data/food.csv, data/nutrient.csv, data/food_nutrient.csv
+#          (USDA FoodData Central, SR Legacy)
+# WRITES:  data/usda_candy_nutrition_100g.csv
+# =============================================================
 
 # Download the libraries for data wrangling
 library(dplyr)
