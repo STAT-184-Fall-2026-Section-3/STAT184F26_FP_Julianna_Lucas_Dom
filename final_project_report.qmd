@@ -2,7 +2,9 @@
 title: "STAT 184 Final Project Report | Candy Data Analysis"
 author: "Julianna, Lucas, and Dom"
 date: "12/16/26"
-format: typst
+format:
+  typst:
+    fig-format: png
 editor: visual
 ---
 
@@ -27,21 +29,21 @@ We first describe our research questions and where our data come from. We then e
 
 ### Introducing the Data:
 
-For this question, we used our combined dataset, the 'candy_master' dataset. it joins two sources:
-- **FiveThirtyEight's Candy Power Ranking** (lists 84 candies and marks each one with a candy type)
+For this question, we used our combined dataset, the 'candy_master' dataset. it joins two sources: 
+
+- **FiveThirtyEight's Candy Power Ranking** (lists 84 candies and marks each one with a candy type) 
 - **USDA nutrition data** (lists the grams of sugar of each candy)
 
 With that, only **29 of the 84** candies has USDA nutrition data, so this analysis includes only those 29 candies.
 
 Many candies have more than one flavor. For example, Snickers is chocolate, caramel, nutty, and nougat. To represent this, we reshaped the data so that each candy has **one row for each flavor category it belongs to**.
 
-### Visualization 1: Sugar per 100 Grams by Candy
+### ~ Visualization 1: Sugar per 100 Grams by Candy ~
 
-This is a **bar chart** of the grams of sugar per 100 grams for each candy, **sorted from highest to lowest**.
-The bars are **colored by flavor category**. When a candy belongs to more than one category, it's bar is split side-by-side showing the different colors (categories).
+This is a **bar chart** of the grams of sugar per 100 grams for each candy, **sorted from highest to lowest**. The bars are **colored by flavor category**. When a candy belongs to more than one category, it's bar is split side-by-side showing the different colors (categories).
 
-'''{r}
-# ~ VISUALZIATIONS FOR RESEARCH QUESTION 2 ~
+```{r}
+# ~ VISUALIZATIONS FOR RESEARCH QUESTION 2 ~
 
 library(tidyverse)
 library(googlesheets4)
@@ -49,12 +51,13 @@ library(knitr)
 library(kableExtra)
 
 # Read data (the google sheet is the candy_master data but in a google sheet)
+gs4_deauth()
 candy <- read_sheet("https://docs.google.com/spreadsheets/d/1RhuJ7v4sIu1QwRkXKOGQrQFKpynSOOBjViXFe0BVmTI/edit?gid=0#gid=0")
 
-# Turn sugar_g into numbers 
+# Turn sugar_g into numbers
 candy <- mutate(candy, sugar_g = as.numeric(sugar_g))
 
-#  Keep only candies that have a sugar amount in grams
+# Keep only candies that have a sugar amount in grams
 candy <- filter(candy, !is.na(sugar_g))
 
 # Give each candy one row for each of its categories
@@ -64,19 +67,17 @@ candy_long <- pivot_longer(candy, cols = c(chocolate, fruity, peanutyalmondy, ca
 candy_long <- filter(candy_long, value == 1)
 
 # Chart 1: Sugar for each candy
-ggplot(candy_long, aes(x = reorder(name_candy_power, -sugar_g), y = sugar_g, fill = category)) +
-  geom_col(position = "dodge") +
-  labs(x = "Candy", y = "Sugar (grams per 100g)") +
-  theme(axis.text.x = element_text(angle = 90))
-'''
+ggplot(candy_long, aes(x = reorder(name_candy_power, -sugar_g), y = sugar_g, fill = category)) + geom_col(position = "dodge") + labs(x = "Candy", y = "Sugar (grams per 100g)") + theme(axis.text.x = element_text(angle = 90))
+```
+
 
 **What it shows:** The two Skittles flavors have the most sugar, at about **76 grams per 100g**. At the low end are Payday and Twizzlers at **40 grams per 100g**. This is interesting because fruity candy sits at both the top and bottom. Most chocolate candies fall in the middle, and many nutty candies fall towards the lower end.
 
-### Visualization 2: Average Sugar per 100 Grams by Category
+### ~ Visualization 2: Average Sugar per 100 Grams by Category ~
 
 This **bar chart** shows the **average grams of sugar per 100 grams for each flavor category**. It lets us compare categories directly instead of just looking at all of the candies one at a time.
 
-'''{r}
+```{r}
 # Find the average sugar for each category
 category_groups <- group_by(candy_long, category)
 category_avg <- summarise(category_groups, avg_sugar = mean(sugar_g))
@@ -85,7 +86,7 @@ category_avg <- summarise(category_groups, avg_sugar = mean(sugar_g))
 ggplot(category_avg, aes(x = category, y = avg_sugar, fill = category)) +
   geom_col() +
   labs(x = "Category", y = "Average Sugar (grams per 100g)")
-'''
+```
 
 ***What it shows:** Fruity candies have the highest average sugar, at about **65g per 100g**. Nutty candies have the lowest average, at about **48g**. This supports the idea that fruity candies tend to be the sweetest types of candy.
 
@@ -93,8 +94,8 @@ ggplot(category_avg, aes(x = category, y = avg_sugar, fill = category)) +
 
 These results should be read carefully, since there are features of the data that could skew them:
 
--- **Small sample size** : Only 29 of the 84 candies had USDA sugar_g data.
--- **Fruity candies are under-represented** : Only 4 of the 38 fruity candies had sugar_g data. While for chocolate brands that are more popular, there was plenty USDA data for those, leaving the data to having more chocolate candies.
--- **Candies count in more than one category** : A candy with several flavors adds it sugar value to each of it's categories' averages.
--- **Candies that are practically the same** : Some USDA entires include candies like Reese's Miniatures and Reese's Peanut Butter Cups which have the same nutrition values
--- **Sugar is measured per 100 grams, not per serving** : This makes it easy to compare, but doesn't show how much sugar a person is actually ingesting with each serving.
+- **Small sample size** : Only 29 of the 84 candies had USDA sugar_g data. 
+- **Fruity candies are under-represented** : Only 4 of the 38 fruity candies had sugar_g data. While for chocolate brands that are more popular, there was plenty USDA data for those, leaving the data to having more chocolate candies. 
+- **Candies count in more than one category** : A candy with several flavors adds it sugar value to each of it's categories' averages. 
+- **Candies that are practically the same** : Some USDA entires include candies like Reese's Miniatures and Reese's Peanut Butter Cups which have the same nutrition values 
+- **Sugar is measured per 100 grams, not per serving** : This makes it easy to compare, but doesn't show how much sugar a person is actually ingesting with each serving.
