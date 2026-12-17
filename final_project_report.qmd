@@ -2,7 +2,7 @@
 title: "STAT 184 Final Project Report | Candy Data Analysis"
 author: "Julianna, Lucas, and Dom"
 date: "12/16/26"
-format:
+format: pdf
   typst:
     fig-format: png
 execute:
