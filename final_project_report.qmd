@@ -5,8 +5,6 @@ date: "12/16/26"
 format:
   typst:
     fig-format: png
-bibliography: references.bib
-csl: apa7.csl
 execute:
   echo: false
   warning: false
@@ -516,17 +514,17 @@ print(weekly_plot)
 
 This project combined FiveThirtyEight's Candy Power Ranking, USDA nutrition data, and Google Trends search data to examine how candies compare in sugar content, popularity, and public interest. First, we checked whether FiveThirtyEight's sugar percentile and the USDA's sugar in grams agree, and found that there was a moderate positive relationship, which supports how much we can rely on combining the two sources. They are not correlated together exactly and differ because one data set has a smaller sample size. Looking at sugar levels per 100 grams, fruity candies had the highest average sugar content, led by Skittles at about 76 grams, while peanuty/almondy candies had the lowest average. However, this result is based on only four fruity candies, two of which are Skittles flavors. When we compared win percentage to sugar, fat, and sodium, we found that the grams of fat positively related to the win percentage, suggesting that nutrition does why some candies are more popular than others. Finally, the Google Trends data showed interest spiking around holidays, such as Halloween, which suggests that candy companies could use this pattern in their marketing decisions to make more revenue. Overall, these findings should be read with the limitations of our data in mind. Only 29 of the 84 candies had USDA nutrition data, some candies belong to more than one category, and some candies share the same nutrition entry, so future work with a larger and more complete dataset could confirm these patterns.
 
-# References
+# References {.unnumbered}
 
-@misc{hickey2017, author = {Hickey, Walt}, title = {The Ultimate {Halloween} Candy Power Ranking}, year = {2017}, howpublished = {FiveThirtyEight} }
+FiveThirtyEight. (2017). *Candy power ranking data* \[Data set\]. GitHub. <https://github.com/fivethirtyeight/data/tree/master/candy-power-ranking>
 
-@misc{fivethirtyeight_candy_data, author = {{FiveThirtyEight}}, title = {Candy Power Ranking Data}, year = {2017}, howpublished = {GitHub repository}, url = {[https://github.com/fivethirtyeight/data/tree/master/candy-power-ranking}](https://github.com/fivethirtyeight/data/tree/master/candy-power-ranking}) }
+Google. (2026). *Google Trends* \[Data set\]. <https://trends.google.com>
 
-@misc{usda_srlegacy, author = {{U.S. Department of Agriculture, Agricultural Research Service}}, title = {{USDA} National Nutrient Database for Standard Reference, Legacy Release}, year = {2018}, howpublished = {FoodData Central}, url = {[https://fdc.nal.usda.gov/download-datasets}](https://fdc.nal.usda.gov/download-datasets}) }
+Hickey, W. (2017). *The ultimate Halloween candy power ranking*. FiveThirtyEight.
 
-@misc{google_trends, author = {{Google}}, title = {Google Trends}, year = {2026}, url = {[https://trends.google.com}](https://trends.google.com}) }
+Massicotte, P., & Eddelbuettel, D. (2025). *gtrendsR: Perform and display Google Trends queries* (Version 1.5.2) \[Computer software\]. <https://CRAN.R-project.org/package=gtrendsR>
 
-@manual{gtrendsR, author = {Massicotte, Philippe and Eddelbuettel, Dirk}, title = {gtrendsR: Perform and Display Google Trends Queries}, year = {2025}, note = {R package version 1.5.2}, url = {[https://CRAN.R-project.org/package=gtrendsR}](https://CRAN.R-project.org/package=gtrendsR}) }
+U.S. Department of Agriculture, Agricultural Research Service. (2018). *USDA National Nutrient Database for Standard Reference, Legacy Release* \[Data set\]. FoodData Central. <https://fdc.nal.usda.gov/download-datasets>
 
 # Code Appendix 
 
