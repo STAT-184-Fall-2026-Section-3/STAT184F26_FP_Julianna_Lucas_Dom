@@ -112,6 +112,8 @@ What it shows: **The two measures mostly agree for the most part.** The trend li
 This is a **bar chart** of the grams of sugar per 100 grams for each candy, **sorted from highest to lowest**. The bars are **colored by flavor category**. When a candy belongs to more than one category, it's bar is split side-by-side showing the different colors (categories).
 
 ```{r}
+#| label: fig-sugar-by-candy
+
 # =============================================================================
 # second_research_question.R
 # Research Question 2: Which candies and categories have the highest sugar levels per 100 # grams?
@@ -124,7 +126,6 @@ This is a **bar chart** of the grams of sugar per 100 grams for each candy, **so
 # NOTE:    only the 29 candies with USDA nutrition data are used.
 # =============================================================================
 
-#| label: fig-sugar-by-candy
 
 # ~ VISUALIZATIONS FOR RESEARCH QUESTION 2 ~
 
@@ -191,9 +192,9 @@ These results should be read carefully, since there are features of the data tha
 This is a scatter plot of each candy's grams of sugar per 100 grams against its win percentage, for the 29 candies with USDA nutrition data. The line is a linear trend line, and the shaded band shows how uncertain the trend is. The subtitle gives the correlation (r), which measures how strong the relationship is, and its p-value, which tells us whether the relationship could just be due to chance.
 
 ```{r}
-library(tidyverse)
-
 #| label: fig-win-vs-sugar
+
+
 # =============================================================================
 # Research Question 3: Is win percentage related to sugar, fat, or sodium?
 # Visualization 4: Win Percentage vs Sugar
@@ -211,6 +212,8 @@ library(tidyverse)
 #          are plotted, one dot per candy. The subtitle shows r, the p-value,
 #          and the number of candies.
 # =============================================================================
+
+library(tidyverse)
 
 # Load in the dataset
 candy_master <- read.csv("data/candy_master.csv")
@@ -348,9 +351,10 @@ print(sodium_plot)
 This is a box plot of each Google search term's average 2017 search interest, grouped by category. The box shows the middle half of the candies in each category, the line inside the box is the median, and the dots are candies that are searched much more or less than the rest of their category. Like research question 2, each search term counts in every category it belongs to. We used the lookup table to match each candy to its search term, since some candies share one (for example, "Skittles" covers both Skittles original and Skittles wildberry), which gives 38 search terms.
 
 ```{r}
+#| label: fig-search-by-category
+
 library(tidyverse)
 
-#| label: fig-search-by-category
 # =============================================================================
 # Research Question 4: Which categories get the most Google searches, and
 # which spike around certain holidays?
