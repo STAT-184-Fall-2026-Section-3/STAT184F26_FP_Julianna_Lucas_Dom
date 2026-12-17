@@ -48,6 +48,8 @@ This scatter plot compares each candy's FiveThirtyEight sugar percentile with it
 
 ```{r}
 
+#| label: fig-sugar-percent-vs-grams
+
 # =============================================================================
 # new_sugar_grams_vs_sugar_percent.R
 # Research Question 1: Do FiveThirtyEight's sugar percentile and USDA's sugar
@@ -64,7 +66,6 @@ This scatter plot compares each candy's FiveThirtyEight sugar percentile with it
 #          are plotted, one dot per candy.
 # =============================================================================
 
-#| label: fig-sugar-percent-vs-grams
 
 # Load library to clean data sightly before visualization
 library(tidyverse)
@@ -170,7 +171,7 @@ These results should be read carefully, since there are features of the data tha
 
 ## Answering Research Question 3: **Is win percentage related to sugar, fat, or sodium?**
 
-### \~ Visualization 1: Win Percentage vs Sugar \~
+### \~ Visualization 4: Win Percentage vs Sugar \~
 
 This is a scatter plot of each candy's grams of sugar per 100 grams against its win percentage, for the 29 candies with USDA nutrition data. The line is a linear trend line, and the shaded band shows how uncertain the trend is. The subtitle gives the correlation (r), which measures how strong the relationship is, and its p-value, which tells us whether the relationship could just be due to chance.
 
@@ -212,7 +213,7 @@ print(sugar_plot)
 
 **What it shows:** Sugar has no relationship with win percentage (r = 0.01, p = 0.953), and the trend line is flat. The two Skittles flavors have the most sugar of any candy, at about 76 grams per 100g, but they win less often than many candies with far less sugar. A sweeter candy is not more likely to win.
 
-### \~ Visualization 2: Win Percentage vs Fat \~
+### \~ Visualization 5: Win Percentage vs Fat \~
 
 This is a scatter plot of each candy's grams of fat per 100 grams against its win percentage, using the same 29 candies.
 
@@ -240,7 +241,7 @@ print(fat_plot)
 
 **What it shows:** Fat has the strongest relationship of the three nutrients. Candies with more fat tend to win more often (r = 0.43, p = 0.021), a moderate positive relationship that is statistically significant. The top winners, Reese's Peanut Butter Cups, Twix, KitKat, and Snickers, all have about 24 to 31 grams of fat per 100g. This likely reflects the type of candy more than the fat itself: these are rich chocolate candies, while fruity candies average under 5 grams of fat compared with about 23 grams for the rest.
 
-### \~ Visualization 3: Win Percentage vs Sodium \~
+### \~ Visualization 6: Win Percentage vs Sodium \~
 
 This is a scatter plot of each candy's milligrams of sodium per 100 grams against its win percentage, using the same 29 candies.
 
@@ -278,7 +279,7 @@ print(sodium_plot)
 
 ## Answering Research Question 4: **Which categories get the most Google searches, and which spike around certain holidays?**
 
-### \~ Visualization 1: Search Interest by Category \~
+### \~ Visualization 7: Search Interest by Category \~
 
 This is a box plot of each Google search term's average 2017 search interest, grouped by category. The box shows the middle half of the candies in each category, the line inside the box is the median, and the dots are candies that are searched much more or less than the rest of their category. Like research question 2, each search term counts in every category it belongs to. We used the lookup table to match each candy to its search term, since some candies share one (for example, "Skittles" covers both Skittles original and Skittles wildberry), which gives 38 search terms.
 
@@ -333,7 +334,7 @@ print(category_plot)
 
 **What it shows:** Peanut/Almond candies have the highest median search interest, at \~22, followed by chocolate (\~15), caramel (\~14), and crisped rice/wafer (\~13). Fruity and nougat candies are searched the least, with medians around 8-9 . M&M'S is by far the most searched candy, at about 213, which is why it sits far to the right of the chocolate box. We compare medians instead of averages because a few very popular candies like M&M'S would pull the averages up and hide what a typical candy in each category looks like.
 
-### \~ Visualization 2: Weekly Search Interest Around Holidays \~
+### \~ Visualization 8: Weekly Search Interest Around Holidays \~
 
 This is a line chart of the median search interest for each category in every week of 2017, with dashed lines marking Valentine's Day, Easter, Halloween, and Christmas. Because Google Trends only compares a few terms at a time, the candies were collected in batches with Butterfinger in every batch, and each batch was rescaled using Butterfinger so that all candies share one scale.
 
