@@ -5,6 +5,10 @@ date: "12/16/26"
 format:
   typst:
     fig-format: png
+execute:
+  echo: false
+  warning: false
+  message: false
 editor: visual
 ---
 
