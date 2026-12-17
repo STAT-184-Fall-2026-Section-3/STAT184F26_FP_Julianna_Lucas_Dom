@@ -59,8 +59,10 @@ sources into one dataset (`data/candy_master.csv`, 83 candies):
 
 ## How to Reproduce
 1. Open the project in RStudio so the working directory is the repo folder.
-2. Run the scripts in `code/` in order: `clean_candy_power.R` → `clean_candy_nutrition.R` → `candy_master.R`.
-3. Render `final_project_report.qmd` to create the PDF report.
+3. Google Trends is downloaded here: https://trends.google.com/trends/ by manually inputting the search terms from candy power.
+4. USDA is downloaded here: https://fdc.nal.usda.gov/download-datasets and Candy power data is here: https://github.com/fivethirtyeight/data/tree/master/candy-power-ranking
+5. Run the scripts in `code/` in order: `clean_candy_power.R` → `clean_candy_nutrition.R` → `candy_master.R`.
+6. Render `final_project_report.qmd` to create the PDF report.
 
 Required packages: `tidyverse`, `janitor`, `knitr`, `kableExtra`.
 
