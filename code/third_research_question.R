@@ -1,5 +1,24 @@
 library(tidyverse)
 
+#| label: fig-win-vs-sugar
+# =============================================================================
+# Research Question 3: Is win percentage related to sugar, fat, or sodium?
+# Visualization 4: Win Percentage vs Sugar
+#
+# PURPOSE: Check whether candies with more sugar win more often. Plots each
+#          candy's USDA sugar content (grams per 100 g) against its
+#          FiveThirtyEight win percentage, with a linear trend line, and runs
+#          correlation tests for sugar, fat, and sodium (used by Visualizations
+#          4, 5, and 6).
+# READS:   data/candy_master.csv  (combined FiveThirtyEight + USDA + Trends table)
+#          data/candy_lookup.csv  (record of how candies were matched)
+# OUTPUT:  a scatter plot (shown in the Plots pane, nothing is saved)
+# RUN:     after candy_master.R, which creates data/candy_master.csv
+# NOTE:    only the 29 candies with USDA nutrition data (in_nutrition = TRUE)
+#          are plotted, one dot per candy. The subtitle shows r, the p-value,
+#          and the number of candies.
+# =============================================================================
+
 # Load in the dataset
 candy_master <- read.csv("data/candy_master.csv")
 candy_lookup <- read_csv("data/candy_lookup.csv")
@@ -32,6 +51,20 @@ sugar_plot <- ggplot(nutrition, aes(x = sugar_g, y = winpercent)) +
   theme(plot.title = element_text(face = "bold"))
 print(sugar_plot)
 
+# =============================================================================
+# Research Question 3: Is win percentage related to sugar, fat, or sodium?
+# Visualization 5: Win Percentage vs Fat
+#
+# PURPOSE: Check whether candies with more fat win more often. Plots each
+#          candy's USDA fat content (grams per 100 g) against its
+#          FiveThirtyEight win percentage, with a linear trend line.
+# READS:   the nutrition table and fat_test made in the Visualization 4 chunk
+# OUTPUT:  a scatter plot (shown in the Plots pane, nothing is saved)
+# RUN:     after the Visualization 4 chunk
+# NOTE:    uses the same 29 candies as Visualization 4, one dot per candy.
+#          The subtitle shows r, the p-value, and the number of candies.
+# =============================================================================
+
 # Plot 2 Fat vs. win percentage
 
 fat_plot <- ggplot(nutrition, aes(x = fat_g, y = winpercent)) +
@@ -51,6 +84,22 @@ fat_plot <- ggplot(nutrition, aes(x = fat_g, y = winpercent)) +
   theme_minimal(base_size = 12) +
   theme(plot.title = element_text(face = "bold"))
 print(fat_plot)
+
+#| label: fig-win-vs-sodium
+# =============================================================================
+# Research Question 3: Is win percentage related to sugar, fat, or sodium?
+# Visualization 6: Win Percentage vs Sodium
+#
+# PURPOSE: Check whether candies with more sodium win more often. Plots each
+#          candy's USDA sodium content (milligrams per 100 g) against its
+#          FiveThirtyEight win percentage, with a linear trend line.
+# READS:   the nutrition table and sodium_test made in the Visualization 4 chunk
+# OUTPUT:  a scatter plot (shown in the Plots pane, nothing is saved)
+# RUN:     after the Visualization 4 chunk
+# NOTE:    uses the same 29 candies as Visualization 4, one dot per candy.
+#          The subtitle shows r, the p-value, and the number of candies.
+# =============================================================================
+
 
 # Plot 3 Sodium vs. win percentage
 
