@@ -80,7 +80,7 @@ ggplot(sugar_compare, aes(x = sugarpercent, y = sugar_g)) +
 
 ```
 
-What it shows: **The two measures mostly agree for the most part.** The trend line slopes upward, so candies with a higher FiveThirtyEight sugar percentile tend to have more grams of sugar per 100 g. Skittles, for example, ranks near the top on both. There is a relative positive correlation, so both variables are reliable, comparable metrics for diving deeper into sugar levels for candies.
+What it shows: **The two measures mostly agree for the most part.** The trend line slopes upward, so candies with a higher FiveThirtyEight sugar percentile tend to have more grams of sugar per 100 g. Skittles, for example, ranks near the top on both. There is a relative positive correlation, so both variables are reliable, comparable metrics for diving deeper into sugar levels for candies. Lastly, FiveThirtyEight's sugar percentile is a reasonable but imperfect guide to how sweet a candy is, so we use USDA's sugar grams when we need an exact measure of sugar content.
 
 ## Answering Research Question 2: **Which candies and categories have the highest sugar levels per 100 grams?**
 
