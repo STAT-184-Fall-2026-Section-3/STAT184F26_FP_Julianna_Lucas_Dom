@@ -17,39 +17,74 @@ We first describe our research questions and where our data come from. We then e
 # Our Research Questions
 
 1.  **Do FiveThirtyEight's sugar percentile and USDA's sugar in grams agree?** We use a scatter plot with a trend line to check that our two data sources line up before drawing further conclusions from them.
+
 2.  **Which candies and categories have the highest sugar levels per 100 grams?** We use a horizontal bar chart of sugar per candy, sorted from highest to lowest and colored by category, to describe each candy's sugar content and see whether certain types, like fruity candies, are consistently sweeter than chocolate or nutty candies.
+
 3.  **Is win percentage related to sugar, fat, or sodium?** We use scatter plots with trend lines, one panel per nutrient, to see whether individual nutrient contents help explain why one candy is more popular than another.
+
 4.  **Which categories get the most Google searches, and which spike around certain holidays?** We use a line chart of weekly 2017 search interest with major holidays marked to see whether interest in each category is steady all year or tied to specific holidays. This can help candy companies plan when to promote certain products.
 
-# About the Data
+# About the Data:
 
-# About the Visualizations:
 1.  **Five Thirty Eight Candy Power Ranking** - Back in 2017, FiveThirtyEight conducted a survey where a pool of participants identified which candy they would rather receive after being shown 2 options [@hickey2017]. FiveThirtyEight's dataset contains 13 columns, containing names competitorname, chocolate, fruity, caramel, peanutalmondy, nougat, crispedricewafer, hard, bar, pluribus, sugarpercent, pricepercent, and winpercent. Each entry represents a unique candy name. For the 9 features, a value of 1 (True) or 0 (False) is inserted to depict whether the candy falls into the category or not. The percent columns are represented as floats to show how each individual entry compared to others in regards to sugar, price, and win rates.
 
 2.  **USDA FoodData Central (SR Legacy)** - The U.S. Department of Agriculture's Agricultural Research Service publishes nutrient information for thousands of foods [@usda_srlegacy] We used three of its tables (foods, nutrients, and nutrient amounts) to build one table with one row per candy and its calories, sugar, fat, saturated fat, sodium, protein, and carbohydrates per 100 g.
 
 3.  **Google Trends** - Google Trends reports how often a term is searched on Google, relative to other terms [@google_trends]. Using the \`gtrendsR\` package [@gtrendsR], we collected weekly US search interest for each candy during 2017, the same year as the FiveThirtyEight survey. Because Google Trends gives relative scores (0 to 100) instead of search counts, we searched each candy alongside the same reference term ("butterfinger") and rescaled every candy against it, so that all candies share one scale.
 
+4.  **Master CSV** - Utilizing all three datasets, we combined them into 1 full dataset that utilizes sharing columns and values. For each candy it includes the survey's sugar and price percentiles, win percentage and nine category flags (such as chocolate, fruity and nougat), along with nutrition values per 100 g and average weekly search interest. The `in_nutrition` and `in_trends` columns show which candies matched each source: 29 have USDA nutrition data and 49 have Google Trends data. Additionally, only 29 of the 83 candies have USDA nutrition data, so this analysis includes just those 29. Many candies also belong to more than one category; for example, Snickers is chocolate, caramel, nutty and nougat. To show this, we reshaped the data so that each candy has one row for each category it belongs to.
+
 # FAIR and CARE Principles
 
-Our data follow the FAIR principles. All three sources are **findable** and **accessible** for free online: FiveThirtyEight's data is on GitHub, USDA FoodData Central offers downloads, and Google Trends is a public website for public usage. The data are **interoperable** because they come as CSV files that can be read by any software and joined by candy name. Last the data is **reusable** because each source documents what its variables mean, and our code repository records every step we took to clean and combine them. For example, our master csv file combines all 3 tables, joins them on the specific candy name, and provides the necessary columns for creating the data visualizations and further interpretation.
+Our data follows the FAIR principles. All three sources are **findable** and **accessible** for free online: FiveThirtyEight's data is on GitHub, USDA FoodData Central offers downloads, and Google Trends is a public website for public usage. The data are **interoperable** because they come as CSV files that can be read by any software and joined by candy name. Last the data is **reusable** because each source documents what its variables mean, and our code repository records every step we took to clean and combine them. For example, our master csv file combines all 3 tables, joins them on the specific candy name, and provides the necessary columns for creating the data visualizations and further interpretation.
 
-## Quarto
+# Data Exploration and Visualizations
+
+## Answering Research Question 1: **Do FiveThirtyEight’s sugar percentile and USDA’s sugar in grams agree?**
+
+### \~ Visualization 1: Sugar Percentile vs Sugar in Grams\~
+
+This scatter plot compares each candy's FiveThirtyEight sugar percentile with its USDA sugar content in grams per 100 g, for the 29 candies that have both measures. The trend line slopes upward, so candies that FiveThirtyEight ranks as sweeter generally contain more sugar; Skittles, for example, is high on both measures. However, many candies sit well above or below the line (Payday, for instance, has the second-lowest sugar content but sits in the middle of the percentile range), so the two measures agree only roughly (Spearman correlation ≈ 0.38).
+
+```{r}
+
+# Load library to clean data sightly before visualization
+library(tidyverse)
+
+# Load in the dataset, new one which is master dataset combining the 3 tables
+candy_master <- read.csv("data/candy_master.csv")
+
+# Create name for plot to look at 
+sugar_compare <- candy_master %>%
+  filter(in_nutrition, !is.na(sugar_g))
+
+# Create scatterplot, create axes, make colors, along with making the trend line
+ggplot(sugar_compare, aes(x = sugarpercent, y = sugar_g)) +
+  geom_smooth(method = "lm", se = TRUE, color = "gray30", fill = "gray85") +
+  geom_point(size = 3, color = "#7B4A2D") + # Points will be brown colors
+  scale_x_continuous(labels = function(x) paste0(x, "%")) +
+  labs(  # Headers, subheader, axes names, source names, captions
+    title    = "Do FiveThirtyEight's sugar percentile and\nUSDA sugar content agree?",
+    subtitle = paste0("Each dot is one candy (n = ", nrow(sugar_compare), ")"),
+    x        = "FiveThirtyEight sugar percentile",
+    y        = "USDA sugar (grams per 100 g)",
+    caption  = "Sources: FiveThirtyEight Candy Power Ranking;\nUSDA FoodData Central (SR Legacy)"
+  ) +
+  theme_minimal(base_size = 13) + # Fix titles, make bold, fix the font size
+  theme(
+    plot.title    = element_text(size = 15, face = "bold"),
+    plot.subtitle = element_text(size = 12),
+    plot.caption  = element_text(size = 9, hjust = 0),
+    plot.title.position = "plot"    # aligns the title with the plot's left edge
+  )
+
+```
+
+What it shows: **The two measures mostly agree for the most part.** The trend line slopes upward, so candies with a higher FiveThirtyEight sugar percentile tend to have more grams of sugar per 100 g. Skittles, for example, ranks near the top on both. There is a relative positive correlation, so both variables are reliable, comparable metrics for diving deeper into sugar levels for candies.
 
 ## Answering Research Question 2: **Which candies and categories have the highest sugar levels per 100 grams?**
 
-### Introducing the Data:
-
-For this question, we used our combined dataset, the 'candy_master' dataset. it joins two sources: 
-
-- **FiveThirtyEight's Candy Power Ranking** (lists 84 candies and marks each one with a candy type) 
-- **USDA nutrition data** (lists the grams of sugar of each candy)
-
-With that, only **29 of the 84** candies has USDA nutrition data, so this analysis includes only those 29 candies.
-
-Many candies have more than one flavor. For example, Snickers is chocolate, caramel, nutty, and nougat. To represent this, we reshaped the data so that each candy has **one row for each flavor category it belongs to**.
-
-### ~ Visualization 1: Sugar per 100 Grams by Candy ~
+### \~ Visualization 1: Sugar per 100 Grams by Candy \~
 
 This is a **bar chart** of the grams of sugar per 100 grams for each candy, **sorted from highest to lowest**. The bars are **colored by flavor category**. When a candy belongs to more than one category, it's bar is split side-by-side showing the different colors (categories).
 
@@ -81,10 +116,9 @@ candy_long <- filter(candy_long, value == 1)
 ggplot(candy_long, aes(x = reorder(name_candy_power, -sugar_g), y = sugar_g, fill = category)) + geom_col(position = "dodge") + labs(x = "Candy", y = "Sugar (grams per 100g)") + theme(axis.text.x = element_text(angle = 90))
 ```
 
-
 **What it shows:** The two Skittles flavors have the most sugar, at about **76 grams per 100g**. At the low end are Payday and Twizzlers at **40 grams per 100g**. This is interesting because fruity candy sits at both the top and bottom. Most chocolate candies fall in the middle, and many nutty candies fall towards the lower end.
 
-### ~ Visualization 2: Average Sugar per 100 Grams by Category ~
+### \~ Visualization 2: Average Sugar per 100 Grams by Category \~
 
 This **bar chart** shows the **average grams of sugar per 100 grams for each flavor category**. It lets us compare categories directly instead of just looking at all of the candies one at a time.
 
@@ -99,14 +133,14 @@ ggplot(category_avg, aes(x = category, y = avg_sugar, fill = category)) +
   labs(x = "Category", y = "Average Sugar (grams per 100g)")
 ```
 
-***What it shows:** Fruity candies have the highest average sugar, at about **65g per 100g**. Nutty candies have the lowest average, at about **48g**. This supports the idea that fruity candies tend to be the sweetest types of candy.
+\***What it shows:** Fruity candies have the highest average sugar, at about **65g per 100g**. Nutty candies have the lowest average, at about **48g**. This supports the idea that fruity candies tend to be the sweetest types of candy.
 
 ### Things to consider
 
 These results should be read carefully, since there are features of the data that could skew them:
 
-- **Small sample size** : Only 29 of the 84 candies had USDA sugar_g data. 
-- **Fruity candies are under-represented** : Only 4 of the 38 fruity candies had sugar_g data. While for chocolate brands that are more popular, there was plenty USDA data for those, leaving the data to having more chocolate candies. 
-- **Candies count in more than one category** : A candy with several flavors adds it sugar value to each of it's categories' averages. 
-- **Candies that are practically the same** : Some USDA entires include candies like Reese's Miniatures and Reese's Peanut Butter Cups which have the same nutrition values 
+- **Small sample size** : Only 29 of the 84 candies had USDA sugar_g data.
+- **Fruity candies are under-represented** : Only 4 of the 38 fruity candies had sugar_g data. While for chocolate brands that are more popular, there was plenty USDA data for those, leaving the data to having more chocolate candies.
+- **Candies count in more than one category** : A candy with several flavors adds it sugar value to each of it's categories' averages.
+- **Candies that are practically the same** : Some USDA entires include candies like Reese's Miniatures and Reese's Peanut Butter Cups which have the same nutrition values
 - **Sugar is measured per 100 grams, not per serving** : This makes it easy to compare, but doesn't show how much sugar a person is actually ingesting with each serving.
