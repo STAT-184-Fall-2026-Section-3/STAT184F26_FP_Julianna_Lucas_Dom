@@ -112,6 +112,17 @@ What it shows: **The two measures mostly agree for the most part.** The trend li
 This is a **bar chart** of the grams of sugar per 100 grams for each candy, **sorted from highest to lowest**. The bars are **colored by flavor category**. When a candy belongs to more than one category, it's bar is split side-by-side showing the different colors (categories).
 
 ```{r}
+# =============================================================================
+# second_research_question.R
+# Research Question 2: Which candies and categories have the highest sugar levels per 100 # grams?
+#
+# PURPOSE: The purpose of these visualizations is to identify which candies and flavor 
+# categories contain the most sugar per 100 grams. 
+# READS:   data/candy_master.csv  (combined FiveThirtyEight + USDA + Trends table)
+# OUTPUT:  two bar charts (shown in the Plots pane)
+# RUN:     whenever, pulls data from a google sheet (the google sheet is the candy_master)
+# NOTE:    only the 29 candies with USDA nutrition data are used.
+# =============================================================================
 
 #| label: fig-sugar-by-candy
 
