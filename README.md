@@ -25,10 +25,44 @@ sources into one dataset (`data/candy_master.csv`, 83 candies):
    spikes around Halloween, especially for seasonal candy like candy corn, while fruity
    candy is searched steadily year-round.
 
-## Repository
-- `final_project_report.qmd` / `.pdf`: full report
-- `code/`: scripts for collecting and cleaning the data
-- `data/`: cleaned datasets
+## Repository Structure
+
+### Top level
+| File | Description |
+|---|---|
+| `README.md` | Project overview, data story, key findings, and checklist |
+| `final_project_report.qmd` | Quarto source for the final report |
+| `final_project_report.pdf` | Rendered final report |
+| `apa7.csl`, `MLA9.csl` | Citation style files used by the report |
+| `EvaluationTemplate.qmd`, `ExampleReport.pdf` | Course template and example report |
+
+### `code/`: R scripts
+| File | Description |
+|---|---|
+| `clean_candy_power.R` | **Step 1.** Cleans FiveThirtyEight's Candy Power Ranking data (one row per candy per category) |
+| `clean_candy_nutrition.R` | **Step 2.** Builds one USDA nutrition table with one row per candy (per 100 g) |
+| `candy_master.R` | **Step 3.** Joins FiveThirtyEight, USDA, and Google Trends data into `candy_master.csv` |
+| `new_sugar_grams_vs_sugar_percent.R` | Research Question 1: sugar percentile vs. USDA sugar grams |
+| `third_research_question.R` | Research Question 3: win percentage vs. sugar, fat, and sodium |
+| `fourth_research_question.R` | Research Question 4: Google search interest by category and over 2017 |
+
+### `data/`: datasets
+| File | Description |
+|---|---|
+| `candy-data.csv` | Original FiveThirtyEight Candy Power Ranking data (85 candies) |
+| `candy_clean.csv` | Cleaned FiveThirtyEight data, one row per candy per category |
+| `food.csv`, `nutrient.csv`, `food_nutrient.csv` | Raw USDA FoodData Central (SR Legacy) tables |
+| `usda_candy_nutrition_100g.csv` | Cleaned USDA nutrition for 135 candies (per 100 g) |
+| `clean_candy_trends_batched.csv` | Weekly 2017 Google Trends search interest, collected in batches |
+| `candy_lookup.csv` | Record of how candy names were matched across the three sources |
+| `candy_master.csv` | **Final combined dataset** (83 candies), used for all analysis |
+
+## How to Reproduce
+1. Open the project in RStudio so the working directory is the repo folder.
+2. Run the scripts in `code/` in order: `clean_candy_power.R` → `clean_candy_nutrition.R` → `candy_master.R`.
+3. Render `final_project_report.qmd` to create the PDF report.
+
+Required packages: `tidyverse`, `janitor`, `knitr`, `kableExtra`.
 
 ## Project Purpose
 
