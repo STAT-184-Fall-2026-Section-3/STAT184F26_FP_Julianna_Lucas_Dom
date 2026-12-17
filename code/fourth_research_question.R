@@ -8,10 +8,10 @@ candy_lookup <- read_csv("data/candy_lookup.csv")
 search_categories <- candy_master %>%
   # keep only candies with Google search data
   filter(in_trends) %>%
-  # "M&M'S" and "Snickers" searches also cover Peanut M&Ms, Peanut butter M&M's, and Snickers Crisper, so I will drop these variants and give each search term only the original candy's categories
+  # There ar multiple variants so it will only go by the original candy's categories
   filter(!name_candy_power %in% c("Peanut M&Ms", "Peanut butter M&M's", "Snickers Crisper")) %>%
   left_join(select(candy_lookup, candy_id, name_candy_trend), by = "candy_id") %>%
-  # turns the 0/1 category columns into rows then keep the categories each candy belongs to
+  # turns the 0/1 category s into rows then keep the categories each candy belongs 
   pivot_longer(c(chocolate, fruity, peanutyalmondy, caramel, nougat, crispedricewafer),
                names_to = "category") %>%
   filter(value == 1) %>%
@@ -50,7 +50,7 @@ print(category_plot)
 trends <- read_csv("data/clean_candy_trends_batched.csv") %>%
   # one row per week for each search term
   pivot_longer(-week, names_to = "candy", values_to = "search") %>%
-  # split the column name into candy and batch number (e.g., "Skittles_b6" -> "Skittles", "6")
+  # split the column name into candy and batch number 
   mutate(batch = str_extract(candy, "[0-9]+$"),
          candy = str_remove(candy, "_b[0-9]+$"))
 
@@ -58,11 +58,11 @@ trends <- read_csv("data/clean_candy_trends_batched.csv") %>%
 butterfinger_base <- mean(trends$search[trends$candy == "Butterfinger" & trends$batch == "0"])
 
 weekly <- trends %>%
-  # rescale each batch so Butterfinger matches batch 0 (puts all batches on one scale)
+  # rescale each batch so Butterfinger matches batch 0 
   group_by(batch) %>%
   mutate(search = search * butterfinger_base / mean(search[candy == "Butterfinger"])) %>%
   ungroup() %>%
-  # keep Butterfinger once (it's in every batch) and Milky Way once (it's in two)
+  # keep Butterfinger once 
   filter(candy != "Butterfinger" | batch == "0") %>%
   distinct(week, candy, search) %>%
   # attach each search term's categories
