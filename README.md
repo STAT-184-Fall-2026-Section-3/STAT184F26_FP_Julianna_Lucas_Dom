@@ -32,7 +32,13 @@ sources into one dataset (`data/candy_master.csv`, 83 candies):
 
 ## Project Purpose
 
-The purpose of this project is to provide you with an opportunity to put into practice *everything* that you have learned over the course of the semester and to push yourselves. To this end, you'll work in teams to conduct your own Exploratory Data Analysis, posing and answering your own research question(s). The [Example Report](https://github.com/Stat184-Fall2024/Course_Project_Guidelines/blob/main/ExampleReport.pdf) found in this repo will provide you with a target to aim for. Please note that this example is purposefully written to be a high-quality example and contains extra features.
+The purpose of this project is to explore what makes a candy popular and whether
+popularity is related to what is in it. Using FiveThirtyEight's Candy Power Ranking,
+USDA nutrition data, and Google Trends search data, we conducted an exploratory data
+analysis of how a candy's sugar, fat, and sodium content and its category relate to how
+often it wins head-to-head votes and how often people search for it. We also looked at
+whether interest in different kinds of candy stays steady throughout the year or rises
+around holidays.
 
 
 ## Project Guidelines 
