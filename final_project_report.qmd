@@ -48,6 +48,8 @@ This scatter plot compares each candy's FiveThirtyEight sugar percentile with it
 
 ```{r}
 
+#| label: fig-sugar-percent-vs-grams
+
 # Load library to clean data sightly before visualization
 library(tidyverse)
 
@@ -89,6 +91,9 @@ What it shows: **The two measures mostly agree for the most part.** The trend li
 This is a **bar chart** of the grams of sugar per 100 grams for each candy, **sorted from highest to lowest**. The bars are **colored by flavor category**. When a candy belongs to more than one category, it's bar is split side-by-side showing the different colors (categories).
 
 ```{r}
+
+#| label: fig-sugar-by-candy
+
 # ~ VISUALIZATIONS FOR RESEARCH QUESTION 2 ~
 
 library(tidyverse)
@@ -123,6 +128,8 @@ ggplot(candy_long, aes(x = reorder(name_candy_power, -sugar_g), y = sugar_g, fil
 This **bar chart** shows the **average grams of sugar per 100 grams for each flavor category**. It lets us compare categories directly instead of just looking at all of the candies one at a time.
 
 ```{r}
+#| label: fig-avg-sugar-by-category
+
 # Find the average sugar for each category
 category_groups <- group_by(candy_long, category)
 category_avg <- summarise(category_groups, avg_sugar = mean(sugar_g))
