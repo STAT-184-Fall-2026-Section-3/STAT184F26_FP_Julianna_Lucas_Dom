@@ -151,3 +151,239 @@ These results should be read carefully, since there are features of the data tha
 - **Candies count in more than one category** : A candy with several flavors adds it sugar value to each of it's categories' averages.
 - **Candies that are practically the same** : Some USDA entires include candies like Reese's Miniatures and Reese's Peanut Butter Cups which have the same nutrition values
 - **Sugar is measured per 100 grams, not per serving** : This makes it easy to compare, but doesn't show how much sugar a person is actually ingesting with each serving.
+
+Answering Research Question 3: Is win percentage related to sugar, fat, or sodium?
+
+~ Visualization 1: Win Percentage vs Sugar ~
+
+This is a scatter plot of each candy's grams of sugar per 100 grams against its win percentage, for the 29 candies with USDA nutrition data. The line is a linear trend line, and the shaded band shows how uncertain the trend is. The subtitle gives the correlation (r), which measures how strong the relationship is, and its p-value, which tells us whether the relationship could just be due to chance.
+
+{r}
+library(tidyverse)
+
+# Load in the dataset
+candy_master <- read.csv("data/candy_master.csv")
+candy_lookup <- read_csv("data/candy_lookup.csv")
+
+
+nutrition <- candy_master %>% filter(in_nutrition)
+
+# correlation tests between each nutrient and win percentage
+sugar_test  <- cor.test(nutrition$sugar_g, nutrition$winpercent)
+fat_test    <- cor.test(nutrition$fat_g, nutrition$winpercent)
+sodium_test <- cor.test(nutrition$sodium_mg, nutrition$winpercent)
+
+# Plot 1 Sugar vs. win percentage
+
+sugar_plot <- ggplot(nutrition, aes(x = sugar_g, y = winpercent)) +
+  # linear trend line
+  geom_smooth(method = "lm", formula = y ~ x, color = "gray30", fill = "gray85") +
+  geom_point(color = "#7B4A2D", size = 2.5, alpha = 0.8) +
+  labs(
+    title = "No Relationship Between Sugar Content and Win Percentage",
+    # Subtitle has r, the p-value, and the number of candies
+    subtitle = paste0("r = ", round(sugar_test$estimate, 2), ", p = ", round(sugar_test$p.value, 3),
+                      " (", nrow(nutrition), " candies)"),
+    x = "Sugar (g per 100 g)",
+    y = "Win percentage",
+    caption = "Sources: FiveThirtyEight Candy Power Ranking; USDA FoodData Central"
+  ) +
+  # background theme and title
+  theme_minimal(base_size = 12) +
+  theme(plot.title = element_text(face = "bold"))
+print(sugar_plot)
+
+What it shows: Sugar has no relationship with win percentage (r = 0.01, p = 0.953), and the trend line is flat. The two Skittles flavors have the most sugar of any candy, at about 76 grams per 100g, but they win less often than many candies with far less sugar. A sweeter candy is not more likely to win.
+
+~ Visualization 2: Win Percentage vs Fat ~
+
+This is a scatter plot of each candy's grams of fat per 100 grams against its win percentage, using the same 29 candies.
+
+{r}
+# Plot 2 Fat vs. win percentage
+
+fat_plot <- ggplot(nutrition, aes(x = fat_g, y = winpercent)) +
+  # linear trend line
+  geom_smooth(method = "lm", formula = y ~ x, color = "gray30", fill = "gray85") +
+  geom_point(color = "#7B4A2D", size = 2.5, alpha = 0.8) +
+  labs(
+    title = "Higher Fat Content Is Linked to Higher Win Percentage",
+    # Subtitle has r, the p-value, and the number of candies
+    subtitle = paste0("r = ", round(fat_test$estimate, 2), ", p = ", round(fat_test$p.value, 3),
+                      " (", nrow(nutrition), " candies)"),
+    x = "Fat (g per 100 g)",
+    y = "Win percentage",
+    caption = "Sources: FiveThirtyEight Candy Power Ranking; USDA FoodData Central"
+  ) +
+  # background theme and title
+  theme_minimal(base_size = 12) +
+  theme(plot.title = element_text(face = "bold"))
+print(fat_plot)
+
+What it shows: Fat has the strongest relationship of the three nutrients. Candies with more fat tend to win more often (r = 0.43, p = 0.021), a moderate positive relationship that is statistically significant. The top winners, Reese's Peanut Butter Cups, Twix, KitKat, and Snickers, all have about 24 to 31 grams of fat per 100g. This likely reflects the type of candy more than the fat itself: these are rich chocolate candies, while fruity candies average under 5 grams of fat compared with about 23 grams for the rest.
+
+~ Visualization 3: Win Percentage vs Sodium ~
+
+This is a scatter plot of each candy's milligrams of sodium per 100 grams against its win percentage, using the same 29 candies.
+
+{r}
+# Plot 3 Sodium vs. win percentage
+
+sodium_plot <- ggplot(nutrition, aes(x = sodium_mg, y = winpercent)) +
+  # linear trend line
+  geom_smooth(method = "lm", formula = y ~ x, color = "gray30", fill = "gray85") +
+  geom_point(color = "#7B4A2D", size = 2.5, alpha = 0.8) +
+  labs(
+    title = "Weak Relationship Between Sodium Content and Win Percentage",
+    # Subtitle has r, the p-value, and the number of candies
+    subtitle = paste0("r = ", round(sodium_test$estimate, 2), ", p = ", round(sodium_test$p.value, 3),
+                      " (", nrow(nutrition), " candies)"),
+    x = "Sodium (mg per 100 g)",
+    y = "Win percentage",
+    caption = "Sources: FiveThirtyEight Candy Power Ranking; USDA FoodData Central"
+  ) +
+  # background theme and title.
+  theme_minimal(base_size = 12) +
+  theme(plot.title = element_text(face = "bold"))
+print(sodium_plot)
+
+What it shows: Sodium has a weak positive relationship with win percentage (r = 0.36, p = 0.053), just short of statistical significance. This relationship comes mostly from the two Reese's cups, which have the most sodium (357 mg per 100g) and the highest win percentages. Without them, the correlation drops to about 0.15. Overall, fat is the only nutrient with a clear relationship to win percentage, and it mostly reflects that the most popular candies are rich chocolate candies, so what is in a candy explains only a small part of why people prefer it.
+
+Things to consider
+
+Small sample size : Only 29 of the 83 candies had USDA nutrition data, so a few candies can move the trend lines a lot.
+
+Mostly chocolate candies : 24 of the 29 candies are chocolate, so these results describe chocolate candy more than candy overall.
+
+Candies that are practically the same : Reese's Miniatures and Reese's Peanut Butter Cups share the same nutrition values, and so do Tootsie Roll Juniors and Tootsie Roll Midgies. Because the Reese's cups have high fat and sodium and the highest win percentages, counting them twice makes the fat and sodium relationships look somewhat stronger.
+
+Correlation, not cause : These plots show whether nutrients and win percentage move together, not whether a nutrient makes a candy more popular.
+
+Measured per 100 grams, not per serving : This makes candies easy to compare, but doesn't show how much of each nutrient is in a typical serving.
+
+Answering Research Question 4: Which categories get the most Google searches, and which spike around certain holidays?
+
+~ Visualization 1: Search Interest by Category ~
+
+This is a box plot of each Google search term's average 2017 search interest, grouped by category. The box shows the middle half of the candies in each category, the line inside the box is the median, and the dots are candies that are searched much more or less than the rest of their category. Like research question 2, each search term counts in every category it belongs to. We used the lookup table to match each candy to its search term, since some candies share one (for example, "Skittles" covers both Skittles original and Skittles wildberry), which gives 38 search terms.
+
+{r}
+library(tidyverse)
+
+# load data sets
+candy_master <- read_csv("data/candy_master.csv")
+candy_lookup <- read_csv("data/candy_lookup.csv")
+
+# one row for each Google search term in each category it belongs to
+search_categories <- candy_master %>%
+  # keep only candies with Google search data
+  filter(in_trends) %>%
+  # There ar multiple variants so it will only go by the original candy's categories
+  filter(!name_candy_power %in% c("Peanut M&Ms", "Peanut butter M&M's", "Snickers Crisper")) %>%
+  left_join(select(candy_lookup, candy_id, name_candy_trend), by = "candy_id") %>%
+  # turns the 0/1 category s into rows then keep the categories each candy belongs 
+  pivot_longer(c(chocolate, fruity, peanutyalmondy, caramel, nougat, crispedricewafer),
+               names_to = "category") %>%
+  filter(value == 1) %>%
+  # count a search term shared by several candies only once per category
+  distinct(name_candy_trend, category, avg_search_interest) %>%
+  # readable category names for the plots
+  mutate(category = recode(category,
+                           chocolate = "Chocolate",
+                           fruity = "Fruity",
+                           peanutyalmondy = "Peanut/Almond",
+                           caramel = "Caramel",
+                           nougat = "Nougat",
+                           crispedricewafer = "Crisped Rice/Wafer"))
+
+# Plot 1: Search interest by category
+
+category_plot <- ggplot(search_categories,
+                        aes(x = avg_search_interest, y = reorder(category, avg_search_interest, FUN = median))) +
+  # box shows the middle half of each category, the line inside is the median,
+  # and dots are unusually high or low candies (like M&M'S)
+  geom_boxplot(fill = "#E8D5C4", color = "#7B4A2D") +
+  labs(
+    title = "Peanut/Almond Candies Have the Highest Search Interest",
+    subtitle = "Average 2017 Google search interest by category (38 search terms)",
+    x = "Average search interest",
+    y = NULL,
+    caption = "Sources: FiveThirtyEight Candy Power Ranking; Google Trends"
+  ) +
+  # background and title
+  theme_minimal(base_size = 12) +
+  theme(plot.title = element_text(face = "bold"))
+print(category_plot)
+
+What it shows: Peanut/Almond candies have the highest median search interest, at ~22, followed by chocolate (~15), caramel (~14), and crisped rice/wafer (~13). Fruity and nougat candies are searched the least, with medians around 8-9 . M&M'S is by far the most searched candy, at about 213, which is why it sits far to the right of the chocolate box. We compare medians instead of averages because a few very popular candies like M&M'S would pull the averages up and hide what a typical candy in each category looks like.
+
+~ Visualization 2: Weekly Search Interest Around Holidays ~
+
+This is a line chart of the median search interest for each category in every week of 2017, with dashed lines marking Valentine's Day, Easter, Halloween, and Christmas. Because Google Trends only compares a few terms at a time, the candies were collected in batches with Butterfinger in every batch, and each batch was rescaled using Butterfinger so that all candies share one scale.
+
+{r}
+# Plot 2: Weekly search interest with holidays
+
+trends <- read_csv("data/clean_candy_trends_batched.csv") %>%
+  # one row per week for each search term
+  pivot_longer(-week, names_to = "candy", values_to = "search") %>%
+  # split the column name into candy and batch number 
+  mutate(batch = str_extract(candy, "[0-9]+$"),
+         candy = str_remove(candy, "_b[0-9]+$"))
+
+# Butterfinger's 2017 average in batch 0, the scale every batch is matched to
+butterfinger_base <- mean(trends$search[trends$candy == "Butterfinger" & trends$batch == "0"])
+
+weekly <- trends %>%
+  # rescale each batch so Butterfinger matches batch 0 
+  group_by(batch) %>%
+  mutate(search = search * butterfinger_base / mean(search[candy == "Butterfinger"])) %>%
+  ungroup() %>%
+  # keep Butterfinger once 
+  filter(candy != "Butterfinger" | batch == "0") %>%
+  distinct(week, candy, search) %>%
+  # attach each search term's categories
+  inner_join(select(search_categories, name_candy_trend, category),
+             by = c("candy" = "name_candy_trend"), relationship = "many-to-many") %>%
+  # median search interest for each category in each week
+  group_by(week, category) %>%
+  summarise(search = median(search), .groups = "drop")
+
+weekly_plot <- ggplot(weekly, aes(x = week, y = search, color = category)) +
+  # dashed lines for Valentine's Day, Easter, Halloween, and Christmas
+  geom_vline(xintercept = as.Date(c("2017-02-14", "2017-04-16", "2017-10-31", "2017-12-25")),
+             linetype = "dashed", color = "gray60") +
+  # one line per category
+  geom_line(linewidth = 0.9) +
+  scale_color_brewer(palette = "Dark2") +
+  # one tick per month
+  scale_x_date(date_labels = "%b", date_breaks = "1 month") +
+  labs(
+    title = "Search Interest Peaks at Halloween for Every Category",
+    subtitle = "Weekly 2017 Google search interest, rescaled (dashed lines: Valentine's Day, Easter, Halloween, Christmas)",
+    x = NULL,
+    y = "Median search interest (rescaled)",
+    color = "Category",
+    caption = "Sources: FiveThirtyEight Candy Power Ranking; Google Trends"
+  ) +
+  # background, title, and legend below the plot
+  theme_minimal(base_size = 12) +
+  theme(plot.title = element_text(face = "bold"),
+        legend.position = "bottom")
+print(weekly_plot)
+
+What it shows: Halloween is by far the biggest spike for candy searches. Every category peaks in the week of halloween, climbing through October and dropping back in November. Nougat candies jump the most, while caramel, chocolate, and peanut/almond candies rise more significantly. Finally, fruity candies rise the least. Christmas is a smaller second peak for chocolate, peanut/almond, and caramel candies, which rise about roughly ~30% in the week before Christmas. Fruity candies have their own smaller peak around Valentine's Day, rising to roughly twice their usual level, and a slight rise at Easter, while the other categories barely change at either holiday. Other holidays, such as Mother's Day, the Fourth of July, and Thanksgiving, show no clear increase, which suggests only Halloween, Christmas, Valentines Day, and Easter pull a relevant amount of search traffic for candy. For candy companies and producers, this suggests focusing promotion for all types of candy October. Moreover, companies may look to psuh for chocolate and nutty candies more specifically in December and for fruity candies in early February.
+
+Things to consider
+
+Search terms with other meanings : "Milky Way" (the galaxy), "Whoppers" (Burger King), "Dots," "Nerds," and "Airheads" all have other meanings, so even though searches were filtered by the candy category their search interest could be potentially too high and their holiday spikes look smaller than they should.
+
+Candies that share a search term : Some search terms cover several candies. For example, "M&M'S" covers M&M's, Peanut M&Ms, and Peanut butter M&M's. As a result, we gave these search terms only the original candy's categories.
+
+Small categories : Crisped rice/wafer and nougat each have only 5 search terms, so their medians can vary more.
+
+Rescaling adds some rounding error : Google reports whole numbers, normalized from 0 to 100 . For example, in the batch with M&M'S, Butterfinger only scored 4 to 8, so rescaling that batch also multiplies its rounding error.
+
+Only one search year and fewer candies : These results describe one year (2017) of U.S. searches, covering only 49 of the 83 candies in the original candy power dataset.
+
+
